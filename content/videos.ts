@@ -58,3 +58,20 @@ export const heroLoops = {
   showchoir: "maddlodies-2025-03-group",
 } as const;
 export const byId = (slug: string) => videos.find((v) => v.slug === slug)!;
+
+// The row of videos on each page. Programme pages take every video of their style. Age pages list their own:
+// crews are placed by the ages the timetable gives them, the rest by the performers on screen.
+// (No preschool performance has been filmed yet, so that page has no row.)
+const ofStyle = (...styles: Vid["style"][]) => videos.filter((v) => styles.includes(v.style)).map((v) => v.slug);
+export const pageVideos: Record<string, string[]> = {
+  "/junior-kids": ["mj-2025-dap-c", "mts-2026-09-solo", "mj-2025-kstars-junior", "mj-2025-dap-b"],
+  "/preteens-teens-classes": ["mj-2025-kstars", "mts-2026-34-mixxie", "mj-2025-maddnificent", "mj-2025-maddartistes", "rec-2026-m1xxie-like-jennie", "mj-2025-dap-a", "rec-2026-kstars-racecar", "apiaf-2025-maddnificent", "maddlodies-2025-15-group"],
+  "/youth-adults": ["maddlodies-2025-03-group", "mj-2025-maddartistes", "maddlodies-2025-11-solo", "maddlodies-2025-25-solo"],
+  "/kpop": ofStyle("K-Pop"),
+  "/hiphop": ofStyle("Hip Hop"),
+  "/dance-classes-for-kids": ofStyle("K-Pop", "Hip Hop"),
+  "/dance-class-for-toddlers": ofStyle("K-Pop", "Hip Hop"),
+  "/singing-classes-singapore": ofStyle("Vocals"),
+  "/idol-training-singapore": ofStyle("Sing & Dance"),
+  "/private-classes": videos.filter((v) => /solo/i.test(v.slug)).map((v) => v.slug),
+};

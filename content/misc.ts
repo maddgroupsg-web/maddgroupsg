@@ -1,6 +1,6 @@
 // Holiday camps. Copy, dates, fees, sign-up links and posters are taken from maddspace.com.sg/holiday-camps
-// (December 2026). To change a season: edit season, promo and each camp's sessions. A camp with no sessions
-// shows under "Not running these holidays" with no sign-up button.
+// (December 2026). To change a season: edit season, promo and each camp's sessions. Only camps with dates this
+// season are listed; a camp that is not running is left out.
 const GROUPED = "Participants will be grouped into smaller groups by ages.";
 const KPOP_COPY = ["The camp you MUST attend if you love K-Pop. In this camp, your Child will be exposed to a full day of K-Pop Dance. Dance to your favourite tunes from popular K-Pop Acts: Babymonster, KATSEYE, Hearts2Hearts and Huntrix! Participants will learn the choreography for one song. Once participants have finished learning the choreography, they will take a dance video in smaller groups!"];
 const KPOP_GETS = ["Full Class Dance Video", "Individual/Group Dance Video", "Photos & Videos taken throughout the day (Delivered in a Google Drive Link)", "Certificate of Completion"];
@@ -39,20 +39,6 @@ export const holidayCamps = {
       ages: "6 to 16 Years Old", agesNote: GROUPED, time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$268 per Camp",
       copy: ["POPSTARS - Learn fundamental vocal techniques while singing to your favourite tunes! Our experienced instructors will guide participants to sing their favourite songs with proper technique, developing their vocal skills, pitch, rhythm, and musical ear."],
       includes: ["Final Class Video", "Photos & Videos taken throughout the camp (Delivered in a Google Drive Link)", "Certificate of Completion"], url: "https://hitpay.shop/maddentertainment/product/1day-holiday-camps-2026", image: "/images/holiday-dec-2026/popstars.jpg" },
-    { id: "hip-hop-bootcamp", title: "HIP HOP BOOTCAMP", type: "3-Day", sessions: [],
-      ages: "10 to 16 Years Old", time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$568 per Camp",
-      copy: [
-        "Get ready to groove and level up at the MADDspace Hip Hop Dance Bootcamp! This exciting three-day holiday camp is perfect for both new and experienced dancers looking to build their hip hop foundations.",
-        "Through fun and engaging sessions, participants will learn essential hip hop grooves, techniques, drills, choreography, and freestyling while building confidence and musicality. The camp wraps up with an exciting \"Hip Hop Dance\" music video experience, where dancers get to showcase everything they've learnt.",
-      ],
-      includes: ["Tutorial videos of techniques learnt", "Photos & videos taken throughout the camp (delivered via a Google Drive link)", "Filming of a Hip Hop Dance Video", "Certificate of Completion"], url: "https://hitpay.link/7vwy2f", image: "/images/holiday-dec-2026/hiphop-bootcamp.jpg" },
-    { id: "dance-discovery", title: "DANCE DISCOVERY CAMP", type: "1-Day", sessions: [],
-      ages: "6 to 16 Years Old", agesNote: GROUPED, time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$268 per Camp",
-      copy: [
-        "Get ready to move, groove, and discover something new at the MADDspace Dance Discovery Camp! This high-energy, one-day experience is the perfect chance for kids to dive into a dance style they've never tried before—choose between the cool vibes of hip hop or the expressive flow of contemporary.",
-        "Through fun, engaging sessions, participants will pick up foundational moves and essential techniques while building confidence and creativity on the dance floor. No experience needed—just bring your energy and curiosity! Who knows? This could be the start of an exciting lifelong love for dance",
-      ],
-      includes: ["Tutorial Video for Techniques learnt", "Photos & Videos taken throughout the camp (Delivered in a Google Drive Link)", "Certificate of Completion"], url: "https://hitpay.shop/maddentertainment/product/1day-holiday-camps-2026", image: "/images/holiday-dec-2026/dance-discovery.jpg" },
   ] as Camp[],
   parentsTitle: "WHAT OTHER PARENTS SAY ABOUT OUR CAMPS",
 };

@@ -41,7 +41,7 @@ export default function BookingSteps({ choose, picked = "", childLabel = "Child'
       <div key={name} ref={fields} className={cn("mt-6 grid gap-4 animate-[fadeIn_.3s_ease-out]", bad && "[&_:invalid]:border-[#f87171]/80")}>
         {name === "Your class" && choose && (<>
           <Field label={choose.label}>
-            <select required autoFocus value={f.programme} onChange={set("programme")} className={inp}><option value="">Select</option>{choose.options.map((p) => <option key={p}>{p}</option>)}</select>
+            <select required value={f.programme} onChange={set("programme")} className={inp}><option value="">Select</option>{choose.options.map((p) => <option key={p}>{p}</option>)}</select>
           </Field>
           <Field label="Preferred studio">
             <select required value={f.location} onChange={set("location")} className={inp}><option value="">Select</option>{locations.map((l) => <option key={l.key}>{l.name}</option>)}<option>No preference</option></select>

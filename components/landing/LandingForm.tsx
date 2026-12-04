@@ -47,9 +47,9 @@ export default function LandingForm({ form }: { form: Landing["form"] }) {
   };
 
   return (
-    <div className="grid border border-white/12 lg:grid-cols-[1fr_1.1fr]">
+    <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
       {/* what they are signing up for */}
-      <div className="border-b border-white/12 bg-white/[0.03] p-6 sm:p-10 lg:border-b-0 lg:border-r">
+      <div>
         <h2 className="display">{toSentence(form.title)}</h2>
         <p className="mt-4 text-[15px] leading-relaxed text-white/75">{form.lead}</p>
         {form.included && (
@@ -62,7 +62,7 @@ export default function LandingForm({ form }: { form: Landing["form"] }) {
         {form.alt && <a href={form.alt.href} target="_blank" rel="noopener" className="mt-6 inline-block text-[14px] font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">{form.alt.label}</a>}
       </div>
 
-      <div className="p-6 sm:p-10">
+      <div>
         {state === "done" && f ? (
           <BookingDone kind={kind} parentName={f.parentName} email={f.email} result={result}
             rows={[[form.programmeLabel, f.programme], ["Preferred studio", f.location], ["Parent", f.parentName], ["Phone", f.phone], ["Email", f.email], [child, f.childName], ["Age", f.childAge]]} />

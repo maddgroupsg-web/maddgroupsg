@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import InstructorsBand from "@/components/InstructorsBand";
+import VideoRow from "@/components/VideoRow";
 import Shell from "@/components/Shell";
 import { seo } from "@/content/seo";
 import { singing } from "@/content/typepages";
@@ -37,6 +39,8 @@ export default function Page() {
         </div>
       </section>
       <Testimonials heading={singing.joinTitle} />
+      <VideoRow page="/singing-classes-singapore" />
+      <InstructorsBand show="vocal" />
       <TrialBox title={singing.trialBox.title} lead={singing.trialBox.lead} included={singing.trialBox.included} meta={singing.trialMeta} guarantee={singing.trialBox.guarantee} cta="SIGN UP FOR A TRIAL LESSON" url={BOOK_TRIAL_URL} />
       <FinalCta image={gallery[2]} />
     </Shell>

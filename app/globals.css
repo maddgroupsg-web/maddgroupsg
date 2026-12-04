@@ -42,11 +42,13 @@ h1, h2, h3, .display { text-wrap: balance; }
 .eyebrow { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 600; }
 /* no curves anywhere */
 .rounded-full, [class~="rounded-full"] { border-radius: 0; }
+/* buttons are the one thing with a slight curve */
+.btn-sq { border-radius: 7px; }
 .container-x { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: 1rem; }
 @media (min-width: 768px) { .container-x { padding-inline: 2rem; } }
 @media (min-width: 1280px) { .container-x { padding-inline: 2.5rem; } }
 
-.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 0.875rem; padding: 0.8rem 1.3rem; border-radius: 0; transition: background 0.25s, color 0.25s, border-color 0.25s; white-space: nowrap; }
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 0.875rem; padding: 0.8rem 1.3rem; border-radius: 7px; transition: background 0.25s, color 0.25s, border-color 0.25s; white-space: nowrap; }
 /* on hover the colour flips and the label rolls up, its twin sliding in from below */
 .btn-label { position: relative; display: inline-block; overflow: hidden; vertical-align: top; }
 .btn-label > span, .btn-label::after { display: block; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }

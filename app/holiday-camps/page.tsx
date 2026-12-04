@@ -17,7 +17,6 @@ import { Calendar, Check, Clock, MapPin, Tag, Users } from "lucide-react";
 export const metadata: Metadata = { title: seo["/holiday-camps"].title, description: seo["/holiday-camps"].description, alternates: { canonical: "/holiday-camps" } };
 const g = galleryFor({ gallery: "holiday-camps", galleryCount: 8 });
 const open = hc.camps.filter((c) => c.sessions.length > 0);
-const closed = hc.camps.filter((c) => c.sessions.length === 0);
 const name = (c: Camp) => toSentence(c.title);
 
 export default function Page() {
@@ -101,27 +100,6 @@ export default function Page() {
           </div>
         </div>
       </section>
-
-      {/* camps with no dates this holiday */}
-      {closed.length > 0 && (
-        <section className="border-t border-white/12 bg-ink-2 py-14 lg:py-20">
-          <div className="container-x">
-            <Reveal><SectionHeading title="Not available this holiday" /></Reveal>
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
-              {closed.map((c, i) => (
-                <Reveal key={c.id} delay={i * 0.1} className="grid grid-cols-[112px_1fr] gap-5 border border-white/12 p-4 sm:grid-cols-[150px_1fr] sm:p-5">
-                  <div className="relative aspect-square overflow-hidden bg-ink-3"><Image src={c.image} alt={`${name(c)} poster`} fill sizes="150px" className="object-cover opacity-60 grayscale" /></div>
-                  <div>
-                    <div className="text-[12px] font-semibold text-white/55">{c.type} · Dates: Not available</div>
-                    <h3 className="mt-1 font-display text-xl font-semibold leading-snug tracking-[-0.02em]">{name(c)}</h3>
-                    <p className="mt-2 text-[13.5px] leading-relaxed text-mute line-clamp-4">{c.copy[0]}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="py-16 lg:py-24">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-center">

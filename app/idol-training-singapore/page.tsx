@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import InstructorsBand from "@/components/InstructorsBand";
+import VideoRow from "@/components/VideoRow";
 import Shell from "@/components/Shell";
 import { seo } from "@/content/seo";
 import { idol } from "@/content/typepages";
@@ -33,6 +35,8 @@ export default function Page() {
           <Reveal delay={0.1}><div className="flex items-center justify-between gap-4"><div className="eyebrow">{idol.idollab.place} · CREATE</div><Image src="/images/brand/idollab.png" alt="IDOLLAB by MADDspace" width={160} height={168} className="h-14 w-auto" /></div><h2 className="display mt-2 text-4xl sm:text-5xl">{idol.idollab.title}</h2><p className="mt-4 text-mute">{idol.idollab.copy}</p><div className="mt-5"><Button href={idol.idollab.video} variant="ghost">Watch Video</Button></div></Reveal>
         </div>
       </section>
+      <VideoRow page="/idol-training-singapore" />
+      <InstructorsBand />
       <FinalCta image="/images/classes/age-10-18/age-10-18-09.jpg" />
     </Shell>
   );

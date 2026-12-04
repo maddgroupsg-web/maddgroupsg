@@ -10,6 +10,7 @@ import InstructorCarousel from "@/components/InstructorCarousel";
 import LogoStrip from "@/components/landing/LogoStrip";
 import LandingVideos from "@/components/landing/LandingVideos";
 import LandingForm from "@/components/landing/LandingForm";
+import StickySteps from "@/components/landing/StickySteps";
 import CountUp from "@/components/landing/CountUp";
 import HoverCards from "@/components/landing/HoverCards";
 import { cn } from "@/lib/utils";
@@ -81,25 +82,13 @@ export default function LandingSection({ s, form }: { s: Section; form: Landing[
       );
 
     // heading on the left (with an optional photo), a list of points on the right
+    // points told one at a time beside a pinned photo that changes with them
     case "points":
       return (
-        <section id={s.id} className={cn(pad, s.tone === "alt" && "bg-ink-2")}>
-          <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <Reveal className="lg:sticky lg:top-24 lg:self-start">
-              <SectionHeading title={s.title} sub={s.sub} />
-              {s.image && <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden bg-ink-3 lg:block"><Image src={s.image} alt="" fill sizes="40vw" className="object-cover" /></div>}
-            </Reveal>
-            <div className="border-t border-white/12">
-              {s.items.map((p, i) => (
-                <Reveal key={p.title} className="grid gap-x-6 gap-y-2 border-b border-white/12 py-6 sm:grid-cols-[3.5rem_1fr] lg:py-7" stagger={false}>
-                  <div className="font-display text-sm font-semibold text-accent">{s.numbered ? String(i + 1).padStart(2, "0") : "—"}</div>
-                  <div>
-                    <h3 className="font-display text-xl font-semibold leading-snug tracking-[-0.02em] sm:text-[1.35rem]">{p.title}</h3>
-                    <p className="mt-2 text-[14.5px] leading-relaxed text-mute">{p.copy}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+        <section id={s.id} className={cn(pad, s.tone === "alt" ? "bg-ink-2" : "bg-ink")}>
+          <div className="container-x">
+            <Reveal><SectionHeading title={s.title} sub={s.sub} /></Reveal>
+            <StickySteps items={s.items} images={s.images} numbered={s.numbered} />
           </div>
         </section>
       );

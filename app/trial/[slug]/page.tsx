@@ -7,6 +7,7 @@ import { contact } from "@/content/site";
 import { WhatsAppIcon } from "@/components/Social";
 import LandingSection from "@/components/landing/Sections";
 import LandingHero from "@/components/landing/LandingHero";
+import Preloader from "@/components/Preloader";
 
 // Ad landing pages: /trial/singing, /trial/dance, /trial/idol-training, /trial/dsa.
 // Each has its own short menu and one job: get the visitor to the form. They are kept out of search results.
@@ -25,6 +26,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
   if (!l) notFound();
   return (
     <div data-theme={l.theme} className="min-h-screen bg-ink text-white">
+      <Preloader />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-ink/80 backdrop-blur-xl animate-[navIn_.7s_cubic-bezier(.22,1,.36,1)_both]">
         <div className="container-x flex h-16 items-center justify-between gap-4">
           <Link href="/" aria-label="MADDspace"><Image src="/images/brand/maddspace-logo.png" alt="MADDspace" width={738} height={738} className="h-10 w-auto" priority /></Link>

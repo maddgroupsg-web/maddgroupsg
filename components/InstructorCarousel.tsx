@@ -9,7 +9,7 @@ import { instructors, type Instructor } from "@/content/instructors";
 import { cn } from "@/lib/utils";
 
 const filters = [{ key: "vocal", label: "Vocal", icon: Mic }, { key: "dance", label: "Dance", icon: Music2 }] as const;
-const EVERY = 4000; // ms between automatic moves
+const EVERY = 2600; // ms between automatic moves
 
 // Instructors as a centred carousel of tall portrait cards. The middle card is in full colour; the cards either
 // side are greyed and dimmed. It glides on by itself, pauses on hover, and the arrows sit underneath.
@@ -24,7 +24,7 @@ export default function InstructorCarousel({ initial = "vocal", bookHref, only =
   const filter = pick && pick.when === wanted ? pick.val : wanted;
   const list = instructors.filter((i) => i.discipline === filter);
 
-  const [ref, api] = useEmblaCarousel({ loop: true, align: "center", duration: 38 });
+  const [ref, api] = useEmblaCarousel({ loop: true, align: "center", duration: 32 });
   const [sel, setSel] = useState(0);
   const [hold, setHold] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -42,10 +42,10 @@ export default function InstructorCarousel({ initial = "vocal", bookHref, only =
   return (
     <div>
       {!only && <div className="flex justify-center">
-        <div role="tablist" aria-label="Filter instructors" className="flex border border-white/15 p-1">
+        <div role="tablist" aria-label="Filter instructors" className="btn-sq flex border border-white/15 p-1">
           {filters.map((f) => (
             <button key={f.key} role="tab" aria-selected={filter === f.key} onClick={() => setPick({ when: wanted, val: f.key })}
-              className={cn("flex items-center gap-2 px-5 py-2 text-[13px] font-medium transition-colors", filter === f.key ? "bg-white text-ink" : "text-white/70 hover:text-white")}>
+              className={cn("flex items-center gap-2 rounded-[5px] px-5 py-2 text-[13px] font-medium transition-colors", filter === f.key ? "bg-white text-ink" : "text-white/70 hover:text-white")}>
               <f.icon size={14} />{f.label}
             </button>
           ))}
@@ -59,8 +59,8 @@ export default function InstructorCarousel({ initial = "vocal", bookHref, only =
       </div>
 
       <div className="mt-10 flex items-center justify-center gap-3">
-        <button onClick={prev} aria-label="Previous instructor" className="flex h-12 w-12 items-center justify-center bg-white/[0.07] text-white transition-colors hover:bg-white hover:text-ink"><ArrowLeft size={18} /></button>
-        <button onClick={next} aria-label="Next instructor" className="flex h-12 w-12 items-center justify-center bg-white/[0.07] text-white transition-colors hover:bg-white hover:text-ink"><ArrowRight size={18} /></button>
+        <button onClick={prev} aria-label="Previous instructor" className="btn-sq flex h-12 w-12 items-center justify-center bg-white/[0.07] text-white transition-colors hover:bg-white hover:text-ink"><ArrowLeft size={18} /></button>
+        <button onClick={next} aria-label="Next instructor" className="btn-sq flex h-12 w-12 items-center justify-center bg-white/[0.07] text-white transition-colors hover:bg-white hover:text-ink"><ArrowRight size={18} /></button>
       </div>
     </div>
   );
@@ -80,7 +80,7 @@ function Card({ p, active, onPick, paused, onPause, bookHref }: { p: Instructor;
         {mp4 && <video src={mp4} muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />}
         <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
         {active && (
-          <button type="button" onClick={(e) => { e.stopPropagation(); onPause(); }} aria-label={paused ? "Play carousel" : "Pause carousel"} className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center bg-ink/50 text-white/80 backdrop-blur-sm hover:text-white">
+          <button type="button" onClick={(e) => { e.stopPropagation(); onPause(); }} aria-label={paused ? "Play carousel" : "Pause carousel"} className="btn-sq absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center bg-ink/50 text-white/80 backdrop-blur-sm hover:text-white">
             {paused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
           </button>
         )}

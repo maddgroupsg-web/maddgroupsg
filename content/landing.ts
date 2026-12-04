@@ -12,7 +12,7 @@ export type Section =
   | { type: "cards"; id?: string; title: string; sub?: string; items: Card[]; note?: string; tone?: "alt"; sequence?: boolean } // sequence: numbered, appear one by one
   | { type: "rows"; id?: string; title: string; sub?: string; items: { label: string; text: string; image: string }[]; tone?: "alt" } // big photo beside text, alternating sides
   | { type: "hoverCards"; id?: string; title: string; sub?: string; items: { title: string; copy: string; image: string }[]; tone?: "alt" } // the words appear on hover or tap
-  | { type: "points"; id?: string; title: string; sub?: string; items: Point[]; image?: string; numbered?: boolean; tone?: "alt" }
+  | { type: "points"; id?: string; title: string; sub?: string; items: Point[]; images: string[]; numbered?: boolean; tone?: "alt" } // images: one photo per point, in order
   | { type: "videos"; id?: string; title: string; sub?: string; slugs: string[] }
   | { type: "stats"; items: { value: string; label: string }[]; note?: string }
   | { type: "steps"; id?: string; title: string; intro?: string; steps: { n: string; title: string; copy: string; image: string }[] }
@@ -88,7 +88,7 @@ export const landings: Landing[] = [
         type: "points", id: "difference", numbered: true, tone: "alt",
         title: "More than just singing lessons",
         sub: "We do not just teach singing: the MADDspace difference.",
-        image: "/images/about/about-hero.jpg",
+        images: ["/images/studios/west-03.jpg", "/images/achievements/disneyland.jpg", "/images/classes/age-10-18/age-10-18-01.jpg", "/images/achievements/maddartistes.jpg"],
         items: [
           { title: "Professional recording studio", copy: "Through IDOLLAB, our professional recording and content production studio, students can access opportunities to experience vocal recording, music production and music video projects." },
           { title: "Real performance opportunities out of the classroom", copy: "MADDspace students have opportunities to participate in concerts, recitals, showcases, competitions and public performances, depending on their programme and performance readiness." },
@@ -171,7 +171,7 @@ export const landings: Landing[] = [
         type: "points", id: "difference", numbered: true, tone: "alt",
         title: "We don't just teach dance, we train performers",
         sub: "Whether your child is dancing for fun, building strong foundations, or working towards competitions and DSA opportunities — MADDspace is for you.",
-        image: "/images/classes/holiday-camps/holiday-camps-02.jpg",
+        images: ["/images/crew/kstars-04.jpg", "/images/crew/maniax-01.jpg", "/images/crew/maddnificent-01.jpg", "/images/classes/holiday-camps/holiday-camps-02.jpg"],
         items: [
           { title: "Train like a real K-Pop idol", copy: "Students are trained in formations, musicality, expressions, and stage presence — the same elements that define real idol performances." },
           { title: "Accredited CSTD (Australia) syllabus", copy: "Our Hip Hop programme follows the internationally recognised CSTD (Australia) syllabus, helping students develop strong technique, musicality, and control through a clear progression pathway." },
@@ -240,7 +240,7 @@ export const landings: Landing[] = [
         type: "points", numbered: true,
         title: "Not just a class. An artiste journey.",
         sub: "At MADD Entertainment, development goes beyond one weekly performance. Our approach connects training, collaborative creation and real projects to help each young artiste develop their own strengths and identity.",
-        image: "/images/achievements/maddartistes.jpg",
+        images: ["/images/crew/dap-16.jpg", "/images/studios/central-05.jpg", "/images/crew/maddartistes-04.jpg", "/images/achievements/maddartistes.jpg"],
         items: artistes.journey.steps,
       },
       {
@@ -264,6 +264,7 @@ export const landings: Landing[] = [
         type: "points", id: "labs", tone: "alt",
         title: "Train together. Create beyond the classroom.",
         sub: "Our four LABs take place once a week in a separate timeslot from the two-hour DAP or MADDartistes group experience. The LAB focus and timetable vary by season; access differs between ARTISTE and ARTISTE+.",
+        images: ["/images/crew/maddartistes-06.jpg", "/images/studios/central-06.jpg", "/images/crew/kstars-05.jpg", "/images/crew/maddartistes-01.jpg"],
         items: artistes.labs.items,
       },
       {
@@ -362,7 +363,7 @@ export const landings: Landing[] = [
       {
         type: "points", id: "help", numbered: true,
         title: "How we help",
-        image: "/images/classes/dsa/dsa-06.jpg",
+        images: ["/images/dsa-site/portfolio.jpg", "/images/classes/dsa/dsa-04.jpg", "/images/dsa-site/advanced.jpg", "/images/classes/dsa/dsa-06.jpg"],
         items: [
           { title: "DSA portfolio building", copy: "Boost your child's portfolio by attending our accredited Vocal and Dance Programmes from UK, Australia and Korea." },
           { title: "DSA audition preparations", copy: "Not sure what song to sing or what routine to dance for your auditions? We give you the right advice and help you to prepare for your auditions!" },

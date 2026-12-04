@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import InstructorsBand from "@/components/InstructorsBand";
+import VideoRow from "@/components/VideoRow";
 import Shell from "@/components/Shell";
 import { seo } from "@/content/seo";
 import { privateClasses } from "@/content/typepages";
@@ -24,6 +26,8 @@ export default function Page() {
           <Reveal delay={0.1}><Carousel images={g} alt="MADDspace private lesson students" /></Reveal>
         </div>
       </section>
+      <VideoRow page="/private-classes" />
+      <InstructorsBand />
       <FinalCta image={g[4]} />
     </Shell>
   );

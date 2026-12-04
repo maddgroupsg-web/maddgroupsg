@@ -20,8 +20,8 @@ export default function TeamCarousel() {
         </div>
         <div className="flex items-center gap-3 text-xs tracking-[0.2em] text-cyan">
           <span className="hidden sm:inline">DRAG TO MEET THE TEAM ↔</span>
-          <button onClick={() => api?.scrollPrev()} aria-label="Previous" className="h-10 w-10 rounded-full border border-cyan/60 flex items-center justify-center hover:bg-cyan/10"><ArrowLeft size={16} /></button>
-          <button onClick={() => api?.scrollNext()} aria-label="Next" className="h-10 w-10 rounded-full border border-cyan/60 flex items-center justify-center hover:bg-cyan/10"><ArrowRight size={16} /></button>
+          <button onClick={() => api?.scrollPrev()} aria-label="Previous" className="h-10 w-10 btn-sq border border-cyan/60 flex items-center justify-center hover:bg-cyan/10"><ArrowLeft size={16} /></button>
+          <button onClick={() => api?.scrollNext()} aria-label="Next" className="h-10 w-10 btn-sq border border-cyan/60 flex items-center justify-center hover:bg-cyan/10"><ArrowRight size={16} /></button>
         </div>
       </div>
       <div ref={ref} className="mt-5 overflow-hidden cursor-grab active:cursor-grabbing">

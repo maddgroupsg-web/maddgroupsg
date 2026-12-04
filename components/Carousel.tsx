@@ -30,8 +30,8 @@ export default function Carousel({ images, alt = "MADDspace students in class an
           {images.map((_, i) => <button key={i} aria-label={`Go to slide ${i + 1}`} onClick={() => api?.scrollTo(i)} className={cn("h-1 rounded-full transition-all", i === idx ? "w-8 bg-accent" : "w-3 bg-white/25")} />)}
         </div>
         <div className="flex gap-2">
-          <button onClick={prev} aria-label="Previous" className="h-11 w-11 rounded-full border border-accent/70 text-accent hover:bg-accent/10 flex items-center justify-center"><ArrowLeft size={18} /></button>
-          <button onClick={next} aria-label="Next" className="h-11 w-11 rounded-full border border-accent/70 text-accent hover:bg-accent/10 flex items-center justify-center"><ArrowRight size={18} /></button>
+          <button onClick={prev} aria-label="Previous" className="h-11 w-11 btn-sq border border-accent/70 text-accent hover:bg-accent/10 flex items-center justify-center"><ArrowLeft size={18} /></button>
+          <button onClick={next} aria-label="Next" className="h-11 w-11 btn-sq border border-accent/70 text-accent hover:bg-accent/10 flex items-center justify-center"><ArrowRight size={18} /></button>
         </div>
       </div>}
     </div>

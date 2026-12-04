@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import InstructorsBand from "@/components/InstructorsBand";
+import VideoRow from "@/components/VideoRow";
 import Shell from "@/components/Shell";
 import { seo } from "@/content/seo";
 import { kidsDance } from "@/content/typepages";
@@ -25,6 +27,8 @@ export default function Page() {
       <LogoMarquee title="WE HAVE BEEN FEATURED ON" sub="" />
       <section className="py-16 lg:py-24 bg-ink-2"><div className="container-x"><Reveal><SectionHeading title={kidsDance.levelsTitle} sub={<><strong className="text-white">{kidsDance.levelsSub}</strong><br />{kidsDance.levelsIntro}</>} /></Reveal><div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{kidsDance.levels.map((l, i) => <Reveal key={l.name} delay={i * 0.09} className="glass rounded-xl p-5"><div className="text-accent">⭐ <span className="display text-2xl align-middle">{l.name}</span></div><p className="mt-2 text-sm text-mute">{l.copy}</p></Reveal>)}</div></div></section>
       <Testimonials heading="Don't hear from us, hear from our students and parents..." />
+      <VideoRow page="/dance-classes-for-kids" />
+      <InstructorsBand show="dance" />
       <section className="py-16"><div className="container-x"><Reveal className="glass rounded-2xl p-8 sm:p-12 max-w-4xl mx-auto text-center"><div className="eyebrow">{kidsDance.guaranteeLead}</div><h2 className="display text-5xl mt-2">{kidsDance.guaranteeTitle}</h2>{kidsDance.guarantee.map((p) => <p key={p} className="mt-3 text-mute">{p}</p>)}<div className="mt-6"><Button href="/contact">SIGN UP FOR A $28 TRIAL PASS NOW</Button></div></Reveal></div></section>
       <FinalCta image={g[2]} />
     </Shell>

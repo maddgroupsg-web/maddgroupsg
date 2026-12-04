@@ -24,8 +24,8 @@ export default function MissionVision({ slides }: { slides: { title: string; tex
           ))}
         </div>
         <div className="mb-3 hidden shrink-0 items-center gap-2 sm:flex">
-          <button onClick={() => api?.scrollPrev()} disabled={sel === 0} aria-label="Previous" className="flex h-11 w-11 items-center justify-center bg-white/[0.07] text-white transition-colors hover:bg-white hover:text-ink disabled:opacity-30 disabled:hover:bg-white/[0.07] disabled:hover:text-white"><ArrowLeft size={17} /></button>
-          <button onClick={() => api?.scrollNext()} disabled={sel === slides.length - 1} aria-label="Next" className="flex h-11 w-11 items-center justify-center bg-white/[0.07] text-white transition-colors hover:bg-white hover:text-ink disabled:opacity-30 disabled:hover:bg-white/[0.07] disabled:hover:text-white"><ArrowRight size={17} /></button>
+          <button onClick={() => api?.scrollPrev()} disabled={sel === 0} aria-label="Previous" className="btn-sq flex h-11 w-11 items-center justify-center bg-white/[0.07] text-white transition-colors hover:bg-white hover:text-ink disabled:opacity-30 disabled:hover:bg-white/[0.07] disabled:hover:text-white"><ArrowLeft size={17} /></button>
+          <button onClick={() => api?.scrollNext()} disabled={sel === slides.length - 1} aria-label="Next" className="btn-sq flex h-11 w-11 items-center justify-center bg-white/[0.07] text-white transition-colors hover:bg-white hover:text-ink disabled:opacity-30 disabled:hover:bg-white/[0.07] disabled:hover:text-white"><ArrowRight size={17} /></button>
         </div>
       </div>
 

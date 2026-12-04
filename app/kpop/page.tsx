@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import InstructorsBand from "@/components/InstructorsBand";
+import VideoRow from "@/components/VideoRow";
 import Shell from "@/components/Shell";
 import { seo } from "@/content/seo";
 import { kpop } from "@/content/typepages";
@@ -30,6 +32,8 @@ export default function Page() {
       <CrewBlocks title={kpop.crewsTitle} crews={kpop.crews} />
       <section className="py-16 bg-ink-2"><div className="container-x text-center max-w-3xl mx-auto"><Reveal><div className="eyebrow">{kpop.spotlightTitle}</div><h2 className="display text-5xl mt-2">{kpop.spotlight[0]}</h2><p className="mt-3 text-mute">{kpop.spotlight[1]}</p><p className="display text-3xl mt-8 text-accent">{kpop.quote}</p><p className="mt-2 text-white/80">{kpop.quoteSub}</p></Reveal></div></section>
       <Testimonials />
+      <VideoRow page="/kpop" />
+      <InstructorsBand show="dance" />
       <TrialBox title="SIGN UP FOR A TRIAL" lead="Our trial lesson allows your child to experience a real class before committing." included={["60-minute 1-to-1 or Group Class", "Personalised assessment of your child's level", "Guidance on the most suitable learning pathway", "Opportunity to meet our instructors"]} meta={kpop.trialMeta} guarantee="Money-Back Guarantee — If the experience is not the right fit, we'll refund your trial — no questions asked." cta="SIGN UP FOR A TRIAL LESSON" url={BOOK_TRIAL_URL} />
       <FinalCta image={g[1]} />
     </Shell>

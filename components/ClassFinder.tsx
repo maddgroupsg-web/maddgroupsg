@@ -128,5 +128,5 @@ export function Row({ s, best, onBook }: { s: ClassSlot; best: boolean; onBook: 
 const MISSING = "[&>button]:border-[#f87171]/70";
 function Label({ children, missing }: { children: React.ReactNode; missing?: boolean }) { return <div className={cn("mt-5 mb-2 text-[11px] tracking-[0.2em]", missing ? "text-[#f87171]" : "text-white/70")}>{children}</div>; }
 function Chip({ on, onClick, children, tall }: { on: boolean; onClick: () => void; children: React.ReactNode; tall?: boolean }) {
-  return <button type="button" onClick={onClick} className={cn("rounded-md border text-[11px] tracking-wider font-semibold transition-colors flex flex-col items-center justify-center", tall ? "py-3 px-1 text-[10px]" : "py-2.5 px-2", on ? "border-cyan bg-cyan text-ink" : "border-line bg-black/30 text-white/80 hover:border-cyan/60")}>{children}</button>;
+  return <button type="button" onClick={onClick} className={cn("btn-sq border text-[11px] tracking-wider font-semibold transition-colors flex flex-col items-center justify-center", tall ? "py-3 px-1 text-[10px]" : "py-2.5 px-2", on ? "border-cyan bg-cyan text-ink" : "border-line bg-black/30 text-white/80 hover:border-cyan/60")}>{children}</button>;
 }

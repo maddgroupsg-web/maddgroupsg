@@ -1,3 +1,4 @@
+import { schedule } from "@/content/schedule";
 export type ProgrammeItem = {
   title: string;
   badge?: string; // Signature / Popular
@@ -13,6 +14,10 @@ export type ProgrammeItem = {
   go?: "trial" | "audition" | "private" | "open";
   slots?: string[];
 };
+
+// The timetable's classes for one programme, for the ages a page covers.
+export const slotsFor = (it: ProgrammeItem, band: [number, number]) =>
+  schedule.filter((s) => s.minAge < band[1] && s.maxAge > band[0] && !!it.slots?.some((n) => s.programme.startsWith(n)));
 
 export type AgePage = {
   slug: string;

@@ -1,53 +1,85 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Play, ArrowLeft, ArrowRight } from "lucide-react";
 import { featuredVideos, type Vid } from "@/content/videos";
 import { Reveal, SectionHeading } from "@/components/ui";
 import VideoPlayerModal from "@/components/VideoPlayerModal";
 
-// Homepage: a horizontally scrolling row of performance videos. Hover plays the silent loop; click opens the full video.
-export default function VideoCarousel() {
-  const [open, setOpen] = useState<Vid | null>(null);
-  const scroller = useRef<HTMLDivElement>(null);
-  const paused = useRef(false);
-  const pos = useRef(0);       // the auto-scroll loop's position; the arrows move this so the two never fight
-  const scroll = (dir: number) => { const el = scroller.current; if (!el) return; const card = el.querySelector<HTMLElement>("[data-card]"); const half = el.scrollWidth / 2; pos.current = (pos.current + dir * ((card?.offsetWidth ?? 420) + 16) + half) % half; el.scrollTo({ left: pos.current, behavior: "smooth" }); paused.current = true; setTimeout(() => { paused.current = false; }, 900); };
+// A belt of performance cards that glides sideways by itself. It moves with a transform (not by scrolling), so
+// it stays smooth at slow speeds. It pauses under the pointer and while `stopped`, can be dragged or swiped,
+// and has arrow buttons underneath (`children` sits between them). The list is repeated so it wraps without a seam.
+const SPEED = 42; // px per second
+const ARROW = "btn-sq flex h-12 w-12 items-center justify-center border border-white/25 text-white transition-colors hover:bg-white hover:text-ink";
+export function VideoBelt({ list, onOpen, stopped = false, className = "", children }: { list: Vid[]; onOpen: (v: Vid) => void; stopped?: boolean; className?: string; children?: ReactNode }) {
+  const track = useRef<HTMLDivElement>(null);
+  const st = useRef({ pos: 0, extra: 0, hover: false, hold: 0, drag: null as null | { x: number; pos: number; moved: boolean }, period: 0, step: 336 });
+  const halt = useRef(stopped);
+  useEffect(() => { halt.current = stopped; }, [stopped]);
+  const reps = Math.max(2, Math.ceil(10 / Math.max(1, list.length)));
 
-  // continuous auto-scroll; content is doubled so it wraps seamlessly. Pauses on hover/touch and while the player is open.
   useEffect(() => {
-    const el = scroller.current; if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0, last = performance.now(); pos.current = el.scrollLeft;
-    const SPEED = 40; // px per second
+    const el = track.current; if (!el) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const measure = () => {
+      const cards = el.querySelectorAll<HTMLElement>("[data-card]");
+      if (cards.length > list.length) st.current.period = cards[list.length].offsetLeft - cards[0].offsetLeft;
+      if (cards.length > 1) st.current.step = cards[1].offsetLeft - cards[0].offsetLeft;
+    };
+    measure();
+    const ro = new ResizeObserver(measure); ro.observe(el);
+    let raf = 0, last = performance.now();
     const tick = (t: number) => {
       const dt = Math.min(0.05, (t - last) / 1000); last = t;
-      const half = el.scrollWidth / 2;
-      if (!paused.current && !open) {
-        pos.current += SPEED * dt;
-        if (pos.current >= half) pos.current -= half;
-        el.scrollLeft = pos.current;
-      } else { pos.current = el.scrollLeft; if (pos.current >= half) { pos.current -= half; el.scrollLeft = pos.current; } }
+      const s = st.current;
+      if (s.period > 0) {
+        if (s.extra) { const k = Math.abs(s.extra) < 0.5 ? s.extra : s.extra * Math.min(1, dt * 7); s.pos += k; s.extra -= k; }
+        else if (!s.drag && !s.hover && !halt.current && !still && t > s.hold) s.pos += SPEED * dt;
+        s.pos = ((s.pos % s.period) + s.period) % s.period;
+        el.style.transform = `translate3d(${-s.pos}px,0,0)`;
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [open]);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, [list.length]);
+
+  const nudge = (dir: number) => { st.current.extra += dir * st.current.step; };
+  return (
+    <>
+      <div className={`overflow-hidden touch-pan-y select-none ${className}`}
+        onMouseEnter={() => { st.current.hover = true; }} onMouseLeave={() => { st.current.hover = false; }}
+        onPointerDown={(e) => { if (e.pointerType === "mouse" && e.button !== 0) return; st.current.drag = { x: e.clientX, pos: st.current.pos, moved: false }; st.current.extra = 0; }}
+        onPointerMove={(e) => { const d = st.current.drag; if (!d) return; const dx = e.clientX - d.x; if (!d.moved && Math.abs(dx) < 6) return; d.moved = true; st.current.pos = d.pos - dx; }}
+        onPointerUp={() => { const d = st.current.drag; if (d?.moved) st.current.hold = performance.now() + 2500; setTimeout(() => { st.current.drag = null; }, 0); }}
+        onPointerCancel={() => { st.current.drag = null; }}
+        onClickCapture={(e) => { if (st.current.drag?.moved) { e.preventDefault(); e.stopPropagation(); } }}
+        onDragStart={(e) => e.preventDefault()}>
+        <div ref={track} className="flex w-max gap-4 pb-2 will-change-transform">
+          {Array.from({ length: reps }, (_, r) => list.map((v) => <VideoCard key={`${v.slug}-${r}`} v={v} onOpen={() => onOpen(v)} hidden={r > 0} />))}
+        </div>
+      </div>
+      <div className="container-x mt-9 flex items-center justify-center gap-3">
+        <button onClick={() => nudge(-1)} aria-label="Previous videos" className={ARROW}><ArrowLeft size={18} /></button>
+        {children}
+        <button onClick={() => nudge(1)} aria-label="More videos" className={ARROW}><ArrowRight size={18} /></button>
+      </div>
+    </>
+  );
+}
+
+// Homepage: a gliding row of performance videos. Hover plays the silent loop; click opens the full video.
+export default function VideoCarousel() {
+  const [open, setOpen] = useState<Vid | null>(null);
   return (
     <section className="relative py-20 lg:py-28 bg-ink-2 overflow-hidden">
       <div className="container-x">
         <Reveal><SectionHeading align="center" title="What people are watching" sub="Click any performance to watch it in full." /></Reveal>
       </div>
-      <div ref={scroller} id="video-scroller" className="mt-12 flex gap-4 overflow-x-auto hide-scrollbar px-4 lg:px-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))] pb-2"
-        onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }} onTouchStart={() => { paused.current = true; }} onTouchEnd={() => { setTimeout(() => { paused.current = false; }, 2500); }}>
-        {[...featuredVideos, ...featuredVideos].map((v, i) => <VideoCard key={`${v.slug}-${i}`} v={v} onOpen={() => setOpen(v)} hidden={i >= featuredVideos.length} />)}
-      </div>
-      <div className="container-x mt-10 flex items-center justify-center gap-3">
-        <button onClick={() => scroll(-1)} aria-label="Previous" className="flex h-12 w-12 items-center justify-center border border-white/25 text-white hover:bg-white hover:text-ink transition-colors"><ArrowLeft size={18} /></button>
+      <VideoBelt list={featuredVideos} onOpen={setOpen} stopped={!!open} className="mt-12">
         <Link href="/performances" className="btn btn-primary"><span className="btn-label" data-text="All performances"><span>All performances</span></span></Link>
-        <button onClick={() => scroll(1)} aria-label="Next" className="flex h-12 w-12 items-center justify-center border border-white/25 text-white hover:bg-white hover:text-ink transition-colors"><ArrowRight size={18} /></button>
-      </div>
+      </VideoBelt>
       <VideoPlayerModal video={open} onClose={() => setOpen(null)} />
     </section>
   );
