@@ -10,10 +10,11 @@ export default function Footer() {
       <div className="container-x py-14 grid gap-12 lg:grid-cols-[1fr_auto]">
         <div>
           <Image src="/images/brand/maddspace-logo.png" alt="MADDspace" width={738} height={738} className="h-14 w-auto" />
+          {/* round on purpose: the rest of the site has square corners, these icons are the one exception */}
           <div className="mt-6 flex gap-3">
-            <a href={contact.instagram} aria-label="Instagram" className="p-2 rounded-full border border-line hover:border-cyan hover:text-cyan"><InstagramIcon /></a>
-            <a href={contact.facebook} aria-label="Facebook" className="p-2 rounded-full border border-line hover:border-cyan hover:text-cyan"><FacebookIcon /></a>
-            <a href={contact.youtube} aria-label="YouTube" className="p-2 rounded-full border border-line hover:border-cyan hover:text-cyan"><YoutubeIcon /></a>
+            <a href={contact.instagram} aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-[50%] border border-white/20 transition-colors hover:border-cyan hover:text-cyan"><InstagramIcon /></a>
+            <a href={contact.facebook} aria-label="Facebook" className="flex h-10 w-10 items-center justify-center rounded-[50%] border border-white/20 transition-colors hover:border-cyan hover:text-cyan"><FacebookIcon /></a>
+            <a href={contact.youtube} aria-label="YouTube" className="flex h-10 w-10 items-center justify-center rounded-[50%] border border-white/20 transition-colors hover:border-cyan hover:text-cyan"><YoutubeIcon /></a>
           </div>
         </div>
         <div className="lg:justify-self-end">

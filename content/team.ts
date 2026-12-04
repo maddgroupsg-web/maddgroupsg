@@ -15,6 +15,11 @@ export const leader = {
   role: ["CEO, FOUNDER", "VOCAL DIRECTOR"],
   quote: "Our Mission is to educate, develop and inspire our students to excel in various disciplines of Performing Arts.",
   pills: ["Vision", "Vocal Development", "Student Growth"],
+  // From the team page of MADDspace's earlier website (see ABOUT-STORY-PLAN.md). To be confirmed by John.
+  bio: [
+    "John has played the piano since he was 4, performed with Tanya Chua at 13 and was writing music by 15. He has conducted choirs since he was 19, and his choirs have won Diamond and Distinction awards at SYF and B-dazzled.",
+    "He founded Glee Studios and the Singapore Show Choir Academy, then set up MADDspace as a multi-disciplinary arts studio to bring the arts community together.",
+  ],
   image: "/images/team/john-khoo.jpg",
 };
 

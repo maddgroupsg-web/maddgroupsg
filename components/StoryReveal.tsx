@@ -6,13 +6,10 @@ import { Reveal } from "@/components/ui";
 // other, sitting over a thin outlined frame. The four MADD Group pillars now open the About page as its hero.
 export default function StoryReveal() {
   return (
-    <section className="relative py-20 lg:py-24 overflow-x-clip" aria-label="How MADDspace came about">
+    <section id="history" className="relative py-20 lg:py-28 overflow-x-clip bg-ink-2" aria-label="Our history">
       <div className="container-x">
         <Reveal>
-          <h2 className="display grid gap-1 lg:grid-cols-2 lg:gap-10">
-            <span className="block">From one studio</span>
-            <span className="block lg:mt-10 lg:text-right text-white/60">to a whole stage.</span>
-          </h2>
+          <h2 className="display">Our history</h2>
         </Reveal>
 
         <div className="mt-12 lg:mt-16 space-y-14 lg:space-y-20">

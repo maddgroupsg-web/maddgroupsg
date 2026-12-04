@@ -1,10 +1,17 @@
-export const BOOK_TRIAL_URL = "https://maddspace.fillout.com/classes";
+// "Book a trial" goes to our own class finder and booking form on the schedule page.
+// (The previous site sent these to a Fillout form: https://maddspace.fillout.com/classes)
+export const BOOK_TRIAL_URL = "/allclasses-schedule#finder";
+// Where parents pay for a group trial class: the "Book a trial" button on the previous site's schedule page.
+export const TRIAL_PASS_URL = "https://hitpay.link/ik7oxg";
+export const OPEN_HOUSE_PASS_URL = "https://hitpay.shop/maddspace/product/2026-maddspace-open-house-trial-classes";
+export const HITPAY_SHOP_URL = "https://hitpay.shop/maddspace";
 export const PRIVATE_BOOKING_URL = "https://maddspace.trafft.com";
 export const PRIVATE_VOCAL_TRIAL_URL = "https://maddspace.trafft.com/services/pop-vocal-english";
 export const SHORT_COURSE_URL = "https://maddspace.trafft.com/booking/e/short-courses-central";
 export const DSA_ACADEMY_URL = "https://www.dsasingapore.com";
 export const HOLIDAY_1DAY_URL = "https://hitpay.shop/maddentertainment/product/1day-holiday-camps-2026";
-export const HOLIDAY_3DAY_URL = "https://hitpay.shop/maddentertainment/product/3day-holiday-camps-2026";
+export const HOLIDAY_3DAY_URL = "https://hitpay.link/7vwy2f";
+export const HOLIDAY_IDOL_URL = "https://hitpay.shop/maddentertainment/product/3-day-idolexperience-2026";
 
 export const contact = {
   email: "info@maddspace.com.sg",
@@ -76,6 +83,7 @@ export const nav: NavItem[] = [
     children: [
       { label: "ABOUT MADDSPACE", href: "/about" },
       { label: "INSTRUCTORS", href: "/instructors" },
+      { label: "STUDIOS", href: "/studios" },
     ],
   },
   { label: "CONTACT", href: "/contact" },

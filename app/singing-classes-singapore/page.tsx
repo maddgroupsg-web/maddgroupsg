@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Shell from "@/components/Shell";
 import { seo } from "@/content/seo";
 import { singing } from "@/content/typepages";
-import { studentJourneys } from "@/content/achievements";
 import PageHero from "@/components/PageHero";
 import { heroLoops, byId } from "@/content/videos";
 import { Checks, WhyGrid, TrialBox } from "@/components/Blocks";
@@ -17,7 +16,6 @@ export const metadata: Metadata = { title: seo["/singing-classes-singapore"].tit
 const gallery = ["/images/classes/age-10-18/age-10-18-01.jpg", "/images/classes/age-6-9/age-6-9-03.jpg", "/images/classes/age-3-5/age-3-5-02.jpg", "/images/classes/age-6-9/age-6-9-01.jpg", "/images/classes/age-10-18/age-10-18-02.jpg", "/images/classes/age-6-9/age-6-9-02.jpg", "/images/classes/dsa/dsa-03.jpg", "/images/classes/age-6-9/age-6-9-07.jpg"];
 
 export default function Page() {
-  const j = studentJourneys[0];
   return (
     <Shell>
       <PageHero eyebrow="VOCAL LESSONS FOR KIDS & TEENS" title={singing.h1} sub={<>{singing.sub}<br /><span className="text-white/70">{singing.intro}</span></>} image={byId(heroLoops.singing).poster} video={byId(heroLoops.singing).loop} tall>
@@ -38,17 +36,7 @@ export default function Page() {
           <Reveal delay={0.1}><Carousel images={gallery} alt="MADDspace singing students" /></Reveal>
         </div>
       </section>
-      <section className="py-16 lg:py-24 bg-ink-2">
-        <div className="container-x">
-          <Reveal><SectionHeading eyebrow="STUDENT ACHIEVEMENTS & RESULTS" title={j.name} sub={j.intro} /></Reveal>
-          <Reveal className="mt-8 glass rounded-xl p-6 sm:p-8 max-w-3xl">
-            <ol className="space-y-2 border-l border-accent/40 pl-4 text-sm sm:text-base text-white/85">{j.steps.map((s) => <li key={s} className="relative"><span className="absolute -left-[21px] top-2 h-2.5 w-2.5 rounded-full bg-accent" />{s}</li>)}</ol>
-            <p className="mt-4 text-mute">{j.outro}</p>
-            <div className="mt-6"><Button href={PRIVATE_VOCAL_TRIAL_URL}>Sign up for a Trial Lesson</Button></div>
-          </Reveal>
-        </div>
-      </section>
-      <Testimonials heading={singing.joinTitle} eyebrow="THINK NO LONGER!" />
+      <Testimonials heading={singing.joinTitle} />
       <TrialBox title={singing.trialBox.title} lead={singing.trialBox.lead} included={singing.trialBox.included} meta={singing.trialMeta} guarantee={singing.trialBox.guarantee} cta="SIGN UP FOR A TRIAL LESSON" url={BOOK_TRIAL_URL} />
       <FinalCta image={gallery[2]} />
     </Shell>

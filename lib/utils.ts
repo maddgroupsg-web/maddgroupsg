@@ -1,6 +1,12 @@
 import { clsx, type ClassValue } from "clsx";
 export const cn = (...i: ClassValue[]) => clsx(i);
 
+// A short side-to-side shake, to show that a choice or field still needs attention. Skipped for reduced motion.
+export function shake(el: Element | null | undefined) {
+  if (!el || typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  el.animate([0, -9, 8, -6, 5, -2, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 480, easing: "ease-in-out" });
+}
+
 export function youtubeId(url?: string): string | null {
   if (!url) return null;
   const m = url.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{6,})/);
@@ -27,3 +33,9 @@ export function toSentence(s: string): string {
   for (const [re, to] of KEEP) out = out.replace(re, to);
   return out.replace(/(^|[.!?]\s+)([a-z])/g, (_, p, c) => p + c.toUpperCase());
 }
+
+// A button on a page can hand a class to the booking form or the class list further down that page.
+export const PICK = "madd:pick-programme";
+export const SLOTS = "madd:pick-slots";
+export const pickProgramme = (title: string) => window.dispatchEvent(new CustomEvent(PICK, { detail: title }));
+export const pickSlots = (names: string[]) => window.dispatchEvent(new CustomEvent(SLOTS, { detail: names }));

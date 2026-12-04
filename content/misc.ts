@@ -1,19 +1,59 @@
+// Holiday camps. Copy, dates, fees, sign-up links and posters are taken from maddspace.com.sg/holiday-camps
+// (December 2026). To change a season: edit season, promo and each camp's sessions. A camp with no sessions
+// shows under "Not running these holidays" with no sign-up button.
+const GROUPED = "Participants will be grouped into smaller groups by ages.";
+const KPOP_COPY = ["The camp you MUST attend if you love K-Pop. In this camp, your Child will be exposed to a full day of K-Pop Dance. Dance to your favourite tunes from popular K-Pop Acts: Babymonster, KATSEYE, Hearts2Hearts and Huntrix! Participants will learn the choreography for one song. Once participants have finished learning the choreography, they will take a dance video in smaller groups!"];
+const KPOP_GETS = ["Full Class Dance Video", "Individual/Group Dance Video", "Photos & Videos taken throughout the day (Delivered in a Google Drive Link)", "Certificate of Completion"];
+export type Camp = { id: string; title: string; type: "1-Day" | "3-Day"; tag?: string; sessions: { code: string; date: string; note?: string }[]; ages: string; agesNote?: string; time: string; venue: string; fee: string; copy: string[]; includes: string[]; url: string; image: string };
 export const holidayCamps = {
   intro: ["Looking for something exciting for your Child to do during the upcoming holidays?", "Choose from a range of Singing, Dancing and Signature Sing & Dance options!", "Our action packed, fun filled camps is the perfect chance for your Child to learn new skills and foster new friendships with like minded individuals.", "Our Holiday Camps sell out every holidays.", "So what are you waiting for? Sign up now!"],
-  season: "SEPTEMBER HOLIDAY CAMPS 2026",
+  season: "DECEMBER HOLIDAY CAMPS 2026",
   status: "AVAILABLE NOW",
-  promoTitle: "BRING A FRIEND PROMOTION:",
+  promoTitle: "BRING A FRIEND PROMOTION",
   promo: [
-    { title: "1-Day Camps", rows: ["1 pax - $268", "2 pax - $218/pax", "3 pax or more - $168/pax"] },
-    { title: "3-Day Camps", rows: ["1 pax - $568", "2 pax - $468/pax", "3 pax or more - $368/pax"] },
-  ],
+    { title: "IDOL EXPERIENCE: K-Pop Bootcamp", tag: "BRAND NEW!", rows: [["1 pax", "$628"], ["2 pax", "$568/pax"], ["3 pax or more", "$468/pax"]] },
+    { title: "3-Day Camps", rows: [["1 pax", "$568"], ["2 pax", "$468/pax"], ["3 pax or more", "$368/pax"]] },
+    { title: "1-Day Camps", rows: [["1 pax", "$268"], ["2 pax", "$218/pax"], ["3 pax or more", "$168/pax"]] },
+  ] as { title: string; tag?: string; rows: [string, string][] }[],
   camps: [
-    { title: "K-POP DANCE CAMP", type: "1-Day", dates: "[K1] Thu, 10 Sept", ages: "10 to 16 Years Old (Participants will be grouped into smaller groups by ages.)", time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$268 per 1-Day Camp", copy: "The camp you MUST attend if you love K-Pop. In this camp, your Child will be exposed to a full day of K-Pop Dance. Dance to your favourite tunes from popular K-Pop Acts: Babymonster, KATSEYE, Hearts2Hearts and Huntrix! Participants will learn the choreography for one song. Once participants have finished learning the choreography, they will take a dance video in smaller groups!", includes: ["Full Class Dance Video", "Individual/Group Dance Video", "Photos & Videos taken throughout the day (Delivered in a Google Drive Link)", "Certificate of Completion"], url: "1day", image: "/images/classes/holiday-camps/holiday-camps-01.jpg" },
-    { title: "HIP HOP BOOTCAMP", type: "3-Day", dates: "[H1] 7 to 9 Sept", ages: "9 to 16 Years Old", time: "1pm - 5pm each day", venue: "MADDspace GRID", fee: "$568 per 3-Day Camp", copy: "Get ready to groove and level up at the MADDspace Hip Hop Dance Bootcamp! This exciting three-day holiday camp is perfect for both new and experienced dancers looking to build their hip hop foundations. Through fun and engaging sessions, participants will learn essential hip hop grooves, techniques, drills, choreography, and freestyling while building confidence and musicality. The camp wraps up with an exciting \"Hip Hop Dance\" music video experience, where dancers get to showcase everything they've learnt.", includes: ["Tutorial videos of techniques learnt", "Photos & videos taken throughout the camp (delivered via a Google Drive link)", "Filming of a Hip Hop Dance Video", "Certificate of Completion"], url: "3day", image: "/images/classes/holiday-camps/holiday-camps-06.jpg" },
-    { title: "POPSTARS SINGING CAMP", type: "1-Day", dates: "[P1] Mon, 7 Sept", ages: "6 to 16 Years Old (Participants will be grouped into smaller groups by ages.)", time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$268 per 1-Day Camp", copy: "POPSTARS - Learn fundamental vocal techniques while singing to your favourite tunes! Our experienced instructors will guide participants to sing their favourite songs with proper technique, developing their vocal skills, pitch, rhythm, and musical ear.", includes: ["Final Class Video", "Photos & Videos taken throughout the camp (Delivered in a Google Drive Link)", "Certificate of Completion"], url: "1day", image: "/images/classes/holiday-camps/holiday-camps-03.jpg" },
-    { title: "DANCE DISCOVERY CAMP", type: "1-Day", dates: "[D1] Mon, 7 Sept (Contemporary Dance)", ages: "6 to 16 Years Old (Participants will be grouped into smaller groups by ages.)", time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$268 per 1-Day Camp", copy: "Get ready to move, groove, and discover something new at the MADDspace Dance Discovery Camp! This high-energy, one-day experience is the perfect chance for kids to dive into a dance style they've never tried before—choose between the cool vibes of hip hop or the expressive flow of contemporary. Through fun, engaging sessions, participants will pick up foundational moves and essential techniques while building confidence and creativity on the dance floor. No experience needed—just bring your energy and curiosity! Who knows? This could be the start of an exciting lifelong love for dance", includes: ["Tutorial Video for Techniques learnt", "Photos & Videos taken throughout the camp (Delivered in a Google Drive Link)", "Certificate of Completion"], url: "1day", image: "/images/classes/holiday-camps/holiday-camps-05.jpg" },
-    { title: "SING & DANCE CAMP", type: "3-Day", dates: "UNAVAILABLE", ages: "", time: "", venue: "", fee: "", copy: "Our Show Choir 'Sing & Dance' class is MADDspace's signature programme. Learn how to sing, dance and perform to your favourite tunes. In this camp, you will be exposed to both singing and choreography class, combining both disciplines for a final video performance. They will also get the opportunity to record in our recording studio! Participants will learn one verse and chorus, and will receive the following at the end of the camp:", includes: ["Sing & Dance Music Video", "Mixed & Mastered WAV vocal recording", "Photos & Videos taken throughout the camp (Delivered in a Google Drive Link)", "Certificate of Completion"], url: "", image: "/images/classes/holiday-camps/holiday-camps-08.jpg" },
-  ],
+    { id: "idol-experience", title: "IDOL EXPERIENCE: K-POP BOOTCAMP", type: "3-Day", tag: "BRAND NEW!",
+      sessions: [{ code: "X1", date: "3 Dec - 5 Dec", note: "Limited Slots" }, { code: "X2", date: "10 Dec - 12 Dec", note: "Limited Slots" }, { code: "X3", date: "26 Dec - 28 Dec", note: "Limited Slots" }],
+      ages: "10 to 16 Years Old", time: "1pm - 6pm each day", venue: "MADDspace GRID", fee: "$628 per Camp",
+      copy: [
+        "In partnership with MADD Entertainment, MADDspace proudly presents IDOL EXPERIENCE: K-Pop Holiday Camp 2026 — an exciting 3-day immersive programme designed to give aspiring performers a taste of life as a K-Pop idol trainee!",
+        "Train at MADD Group's 6,000 sq ft of facilities, featuring professional dance studios, recording studio, and IDOLLAB. Participants will experience K-Pop dance and vocal training, learn essential recording studio vocal techniques, and take part in a professional music video shoot.",
+        "Participants will also enjoy a professional photoshoot with posing lessons to create their very own idol portfolio.",
+        "Beyond the training experience, participants will have the opportunity to be scouted by MADD Entertainment, with selected participants standing a chance to receive a scholarship worth up to $6,000 to further develop their artistic talents.",
+      ],
+      includes: [], url: "https://hitpay.shop/maddentertainment/product/3-day-idolexperience-2026", image: "/images/holiday-dec-2026/idol-experience.jpg" },
+    { id: "kpop-1-day", title: "K-POP DANCE CAMP", type: "1-Day",
+      sessions: [{ code: "K1", date: "1 Dec" }, { code: "K3", date: "4 Dec", note: "10-16yo, Intermediate - Advanced" }, { code: "K5", date: "10 Dec" }, { code: "K6", date: "13 Dec" }, { code: "K7", date: "15 Dec" }, { code: "K8", date: "17 Dec" }],
+      ages: "6 to 16 Years Old", agesNote: GROUPED, time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$268 per Camp",
+      copy: KPOP_COPY, includes: KPOP_GETS, url: "https://hitpay.shop/maddentertainment/product/1day-holiday-camps-2026", image: "/images/holiday-dec-2026/kpop-1day.jpg" },
+    { id: "kpop-3-day", title: "K-POP DANCE CAMP", type: "3-Day",
+      sessions: [{ code: "KD1", date: "30 Nov - 2 Dec" }, { code: "KD2", date: "7 Dec - 9 Dec" }, { code: "KD3", date: "14 Dec - 16 Dec" }, { code: "KD4", date: "21 Dec - 23 Dec" }],
+      ages: "6 to 16 Years Old", agesNote: GROUPED, time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$568 per Camp",
+      copy: KPOP_COPY, includes: KPOP_GETS, url: "https://hitpay.link/7vwy2f", image: "/images/holiday-dec-2026/kpop-3day.jpg" },
+    { id: "popstars", title: "POPSTARS SINGING CAMP", type: "1-Day",
+      sessions: [{ code: "P2", date: "12 Dec" }],
+      ages: "6 to 16 Years Old", agesNote: GROUPED, time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$268 per Camp",
+      copy: ["POPSTARS - Learn fundamental vocal techniques while singing to your favourite tunes! Our experienced instructors will guide participants to sing their favourite songs with proper technique, developing their vocal skills, pitch, rhythm, and musical ear."],
+      includes: ["Final Class Video", "Photos & Videos taken throughout the camp (Delivered in a Google Drive Link)", "Certificate of Completion"], url: "https://hitpay.shop/maddentertainment/product/1day-holiday-camps-2026", image: "/images/holiday-dec-2026/popstars.jpg" },
+    { id: "hip-hop-bootcamp", title: "HIP HOP BOOTCAMP", type: "3-Day", sessions: [],
+      ages: "10 to 16 Years Old", time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$568 per Camp",
+      copy: [
+        "Get ready to groove and level up at the MADDspace Hip Hop Dance Bootcamp! This exciting three-day holiday camp is perfect for both new and experienced dancers looking to build their hip hop foundations.",
+        "Through fun and engaging sessions, participants will learn essential hip hop grooves, techniques, drills, choreography, and freestyling while building confidence and musicality. The camp wraps up with an exciting \"Hip Hop Dance\" music video experience, where dancers get to showcase everything they've learnt.",
+      ],
+      includes: ["Tutorial videos of techniques learnt", "Photos & videos taken throughout the camp (delivered via a Google Drive link)", "Filming of a Hip Hop Dance Video", "Certificate of Completion"], url: "https://hitpay.link/7vwy2f", image: "/images/holiday-dec-2026/hiphop-bootcamp.jpg" },
+    { id: "dance-discovery", title: "DANCE DISCOVERY CAMP", type: "1-Day", sessions: [],
+      ages: "6 to 16 Years Old", agesNote: GROUPED, time: "1pm - 5pm", venue: "MADDspace GRID", fee: "$268 per Camp",
+      copy: [
+        "Get ready to move, groove, and discover something new at the MADDspace Dance Discovery Camp! This high-energy, one-day experience is the perfect chance for kids to dive into a dance style they've never tried before—choose between the cool vibes of hip hop or the expressive flow of contemporary.",
+        "Through fun, engaging sessions, participants will pick up foundational moves and essential techniques while building confidence and creativity on the dance floor. No experience needed—just bring your energy and curiosity! Who knows? This could be the start of an exciting lifelong love for dance",
+      ],
+      includes: ["Tutorial Video for Techniques learnt", "Photos & Videos taken throughout the camp (Delivered in a Google Drive Link)", "Certificate of Completion"], url: "https://hitpay.shop/maddentertainment/product/1day-holiday-camps-2026", image: "/images/holiday-dec-2026/dance-discovery.jpg" },
+  ] as Camp[],
   parentsTitle: "WHAT OTHER PARENTS SAY ABOUT OUR CAMPS",
 };
 

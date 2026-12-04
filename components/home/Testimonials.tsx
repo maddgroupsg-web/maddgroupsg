@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui";
 import { waLink, toSentence } from "@/lib/utils";
 
 // Ron & Rich style: info column on the left, two vertical auto-scrolling columns of review cards on the right.
-export default function Testimonials({ heading = "WHAT OUR PARENTS SAY.", eyebrow = "GOOGLE REVIEWS" }: { heading?: string; eyebrow?: string }) {
+export default function Testimonials({ heading = "WHAT OUR PARENTS SAY." }: { heading?: string }) {
   const [modal, setModal] = useState(false);
   const colA = reviews.filter((_, i) => i % 2 === 0);
   const colB = reviews.filter((_, i) => i % 2 === 1);
@@ -17,12 +17,8 @@ export default function Testimonials({ heading = "WHAT OUR PARENTS SAY.", eyebro
     <section className="relative py-20 lg:py-28 overflow-hidden">
       <div className="container-x relative grid gap-12 lg:grid-cols-[minmax(0,420px)_1fr] lg:items-center">
         <Reveal>
-          <div className="flex items-center gap-3 text-accent">
-            <span className="h-px w-10 bg-accent/70" /><span className="h-1.5 w-1.5 rotate-45 bg-accent" />
-            <span className="eyebrow">{eyebrow}</span>
-            <span className="h-1.5 w-1.5 rotate-45 bg-accent" /><span className="h-px w-10 bg-accent/70" />
-          </div>
-          <h2 className="display mt-4">{toSentence(heading)}</h2>
+          {/* a long heading is set a little smaller, so it stays a few even lines in this narrow column */}
+          <h2 className={heading.length > 60 ? "display !text-[clamp(1.5rem,1rem+1.2vw,2.05rem)]" : "display"}>{toSentence(heading)}</h2>
           <p className="mt-4 text-mute text-base sm:text-lg leading-relaxed">Verified Google reviews from the parents of the children we train, in their own words.</p>
           <a href={googleProfile.mapsUrl} target="_blank" rel="noopener" className="mt-8 flex items-center gap-4 w-fit group" aria-label="MADDspace on Google">
             <GoogleG size={44} />

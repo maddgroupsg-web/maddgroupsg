@@ -58,7 +58,7 @@ export function InstructorModal({ p, onClose }: { p: Instructor | null; onClose:
             ? <p className="mt-5 text-[15px] leading-relaxed text-white/75">{p.bio}</p>
             : <p className="mt-5 text-[14px] italic leading-relaxed text-white/40">Write-up coming soon.</p>}
           <div className="mt-auto grid gap-2 pt-8">
-            <a href={BOOK_TRIAL_URL} target="_blank" rel="noopener" className="btn btn-primary w-full"><Ticket size={14} /><span className="btn-label" data-text="Book a trial"><span>Book a trial</span></span></a>
+            <a href={BOOK_TRIAL_URL} className="btn btn-primary w-full"><Ticket size={14} /><span className="btn-label" data-text="Book a trial"><span>Book a trial</span></span></a>
             <div className="grid grid-cols-2 gap-2">
               <a href="/allclasses-schedule" className="btn btn-outline w-full !px-2"><CalendarDays size={14} /><span className="btn-label" data-text="See classes"><span>See classes</span></span></a>
               <a href="/contact" className="btn btn-outline w-full !px-2"><User size={14} /><span className="btn-label" data-text="Enquire"><span>Enquire</span></span></a>

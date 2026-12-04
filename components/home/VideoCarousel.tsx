@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Play, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Play, ArrowLeft, ArrowRight } from "lucide-react";
 import { featuredVideos, type Vid } from "@/content/videos";
 import { Reveal, SectionHeading } from "@/components/ui";
 import VideoPlayerModal from "@/components/VideoPlayerModal";
@@ -37,7 +37,7 @@ export default function VideoCarousel() {
   return (
     <section className="relative py-20 lg:py-28 bg-ink-2 overflow-hidden">
       <div className="container-x">
-        <Reveal><SectionHeading align="center" title="On stage. In the studio." sub="Recitals, competitions and recording sessions. Click any performance to watch it in full." /></Reveal>
+        <Reveal><SectionHeading align="center" title="What people are watching" sub="Click any performance to watch it in full." /></Reveal>
       </div>
       <div ref={scroller} id="video-scroller" className="mt-12 flex gap-4 overflow-x-auto hide-scrollbar px-4 lg:px-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))] pb-2"
         onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }} onTouchStart={() => { paused.current = true; }} onTouchEnd={() => { setTimeout(() => { paused.current = false; }, 2500); }}>
@@ -53,7 +53,7 @@ export default function VideoCarousel() {
   );
 }
 
-// Portrait performance card: event and style top-left, an arrow top-right, title and crew bottom-left.
+// Portrait performance card: event and style top-left, title and crew bottom-left.
 // Hover plays the silent loop; click opens the full video.
 export function VideoCard({ v, onOpen, className = "", hidden }: { v: Vid; onOpen: () => void; className?: string; hidden?: boolean }) {
   return (
@@ -66,7 +66,6 @@ export function VideoCard({ v, onOpen, className = "", hidden }: { v: Vid; onOpe
         <div>{v.event}</div>
         <div className="text-white/60">{v.style}</div>
       </div>
-      <ArrowUpRight size={20} className="absolute right-4 top-4 text-white/80 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
         <div className="font-display text-xl lg:text-2xl font-semibold leading-tight tracking-[-0.02em]">{v.title}</div>
         <div className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-white/65"><Play size={12} fill="currentColor" /> Watch{v.crew && v.crew !== v.title ? ` · ${v.crew}` : ""}</div>

@@ -13,7 +13,7 @@ export default function Home() {
     <Shell>
       <Preloader />
       <Hero />
-      <MediaLogos />
+      <MediaLogos flush />
       <MaddGroupPanels />
       <ClassesTiles />
       <VideoCarousel />

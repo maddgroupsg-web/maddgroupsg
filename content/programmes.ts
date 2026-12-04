@@ -7,6 +7,11 @@ export type ProgrammeItem = {
   closing?: string[];
   video?: string;
   moreInfo?: string;
+  // Where this programme's button leads. "trial" and "audition" jump to the matching classes on the timetable
+  // (`slots` = how those classes are named in content/schedule.ts); "private" opens the private-lesson booking,
+  // "open" the open classes page. With nothing set the button is "Enquire" and jumps to the form on the page.
+  go?: "trial" | "audition" | "private" | "open";
+  slots?: string[];
 };
 
 export type AgePage = {
@@ -19,6 +24,7 @@ export type AgePage = {
   items: ProgrammeItem[];
   formTitle: string;
   formCopy: string;
+  band: [number, number]; // ages this page covers, used to pick its classes from the timetable
 };
 
 const g = (folder: string, n: number) => Array.from({ length: n }, (_, i) => `/images/classes/${folder}/${folder}-${String(i + 1).padStart(2, "0")}.jpg`);
@@ -27,6 +33,7 @@ export const galleryFor = (p: { gallery: string; galleryCount: number }) => g(p.
 export const agePages: AgePage[] = [
   {
     slug: "preschool-classes",
+    band: [3, 5.5],
     h1: "PRESCHOOL",
     ages: "3 - 5.5 YEARS OLD",
     gallery: "age-3-5",
@@ -36,6 +43,8 @@ export const agePages: AgePage[] = [
     items: [
       {
         title: "Preschool/Pre-Primary Sing & Dance",
+        go: "trial",
+        slots: ["Pre-Primary: Sing & Dance"],
         badge: "Signature",
         paragraphs: [
           "Our Preschool / Pre-Primary Sing & Dance Programme introduces children aged 3 to 5 to music, movement and performance in a fun and nurturing environment.",
@@ -49,6 +58,8 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Preschool Hip Hop & K-Pop Combo",
+        go: "trial",
+        slots: ["Pre-Primary: Hip Hop & K-Pop Combo"],
         badge: "Signature",
         paragraphs: [
           "Our Preschool Hip Hop & K-Pop Combo Programme is specially designed for children aged 3 to 5, introducing them to the exciting world of dance through fun, age-appropriate movement and music.",
@@ -63,6 +74,7 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Private Lessons",
+        go: "private",
         paragraphs: [
           "Our Private Preschool Lessons are designed for children aged 3 to 5 who benefit from personalised attention in a focused and nurturing environment.",
           "At MADDspace, these 1-to-1 sessions are tailored to your child's pace, personality and learning style, allowing our instructors to build confidence, coordination and foundational skills more effectively. Lessons may include singing, movement or a combination of both, depending on your child's interests and goals.",
@@ -76,6 +88,8 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Preschool Hip Hop (Parent Accompanied)",
+        go: "trial",
+        slots: ["Preschool: Hip Hop & K-Pop Combo (Parent Accompanied)"],
         paragraphs: [
           "Our Parent Accompanied Hip Hop Programme is specially designed for children aged 3 to 4, offering a fun and supportive introduction to dance with a parent by their side.",
           "At MADDspace, this class creates a safe and engaging environment where young children can explore movement, rhythm and basic hip hop grooves while building confidence alongside a familiar adult. With parents actively involved, children feel more secure, allowing them to participate more fully and enjoy the learning process.",
@@ -91,6 +105,7 @@ export const agePages: AgePage[] = [
   },
   {
     slug: "junior-kids",
+    band: [6, 9],
     h1: "JUNIOR KIDS",
     ages: "6 - 9 YEARS OLD",
     gallery: "age-6-9",
@@ -100,6 +115,8 @@ export const agePages: AgePage[] = [
     items: [
       {
         title: "Developing Artiste Programme",
+        go: "audition",
+        slots: ["Developing Artistes Programme"],
         badge: "Signature",
         when: "MADDspace GR.ID - Saturdays 5 - 630pm",
         paragraphs: [
@@ -112,6 +129,8 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Singapore Children's Show Choir",
+        go: "trial",
+        slots: ["Sing & Dance: Show Choir"],
         badge: "Signature",
         when: "MADDspace GR.ID - Fridays 7 - 830pm, Saturdays 1230 - 2pm, 5 - 630pm",
         paragraphs: [
@@ -123,6 +142,8 @@ export const agePages: AgePage[] = [
       },
       {
         title: "K-Pop, K-pop Combo",
+        go: "trial",
+        slots: ["Dance: K-Pop", "Dance: Hip Hop & K-Pop Combo"],
         badge: "Popular",
         when: "Multiple classes available - refer to schedule",
         paragraphs: [
@@ -134,6 +155,8 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Hip Hop",
+        go: "trial",
+        slots: ["Dance: Hip Hop & K-Pop Combo"],
         badge: "Popular",
         when: "Multiple classes available - refer to schedule",
         paragraphs: [
@@ -189,6 +212,7 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Private Vocals / Dance",
+        go: "private",
         paragraphs: [
           "If you prefer specialised one on one attention from our instructors, then our Private Vocals and Dance classes are most suitable for you.",
           "Learn from our amazing team of instructors. We will charge your progress, talk about your objectives and work something out so that you can see yourself improve day in day out.",
@@ -200,6 +224,7 @@ export const agePages: AgePage[] = [
   },
   {
     slug: "preteens-teens-classes",
+    band: [10, 18],
     h1: "PRE-TEENS & TEENS",
     ages: "10 - 18 YEARS OLD",
     gallery: "age-10-18",
@@ -209,6 +234,8 @@ export const agePages: AgePage[] = [
     items: [
       {
         title: "MADDartistes/DAP",
+        go: "audition",
+        slots: ["Developing Artistes Programme", "MADDartistes Programme"],
         badge: "Signature",
         paragraphs: [
           "MADDartistes is an Elite Sing & Dance performing group based in Singapore. The group consists of talented individuals between the ages of 10 - 18 years old. These Junior Artistes are specially selected and trained by our Studio Director and team of Instructors. They will be nurtured to become triple threats - performers who are well versed in Singing, Dancing and Performing. Talents from our MADDartistes Programme will receive multiple performance opportunities as well as to regularly step into our recording studios to record covers of their own.",
@@ -217,6 +244,8 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Sing & Dance Show Choir",
+        go: "trial",
+        slots: ["Sing & Dance: Show Choir"],
         badge: "Signature",
         paragraphs: [
           "Think you know what a Choir is about? Think again! Our Show Choir is not like your regular Choir. We sing, dance and act. With a Show Choir syllabus specially brought down from Los Angeles, USA, MADDspace is the only school in Singapore who is equipped to offers you an authentic Show Choir experience.",
@@ -226,6 +255,8 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Hip Hop",
+        go: "trial",
+        slots: ["Dance: Hip Hop & K-Pop Combo", "Hip Hop Dance Crew"],
         paragraphs: [
           "MADDspace Hip Hop classes are best known for being fun, combining crazy concepts and outstanding choreography. Our Crews have clinched top 3 positions in international dance competitions, such as Get The Beat, Born To Perform, and B-Dazzled. With a mix of Breaking, Freestyle, Urban and other street styles, students are constantly challenged to step outside of their comfort zone. We are also one of the only schools to offer the CSTD Hip Hop Exam Syllabus.",
           "You will be split into different groups based off your age and ability to maximise learning. We have the Foundation and Intermediate classes for those who are starting out. Those who wish to take it to the next level can join our Crews - MADDNIFICENT (10 - 16y/o) and PROJECT MADD (17 - 21y/o)",
@@ -242,6 +273,8 @@ export const agePages: AgePage[] = [
       },
       {
         title: "K-Pop/K-Pop Combo",
+        go: "trial",
+        slots: ["Dance: K-Pop", "Dance: Hip Hop & K-Pop Combo", "K-Pop Dance Crew"],
         paragraphs: [
           "K-Pop Music is taking over the world. And why not? Over the past years, we have seen more students wanting to dance to the music of BTS, Blackpink, Twice, ITZY, Enhyphen and more. We have developed an exciting and diversified curriculum for our students. If you love dancing to K-Pop, you can now choose from the following programmes:",
         ],
@@ -270,6 +303,7 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Private Vocals/Dance",
+        go: "private",
         paragraphs: [
           "If you prefer specialised one on one attention from our instructors, then our Private Vocals and Dance classes are most suitable for you.",
           "Learn from our amazing team of instructors. We will charge your progress, talk about your objectives and work something out so that you can see yourself improve day in day out.",
@@ -281,6 +315,7 @@ export const agePages: AgePage[] = [
   },
   {
     slug: "youth-adults",
+    band: [18, 35],
     h1: "YOUTH / ADULTS",
     ages: "18 - 35 YEARS OLD",
     gallery: "age-18-35",
@@ -301,6 +336,7 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Open Dance Classes",
+        go: "open",
         when: "(Hip Hop/Girls Style/Street Jazz) $18 per class",
         paragraphs: [
           "Not able to commit to regular classes? MADDspace offers Open Dance classes starting from $18.",
@@ -312,6 +348,7 @@ export const agePages: AgePage[] = [
       },
       {
         title: "Private Vocals / Dance",
+        go: "private",
         paragraphs: [
           "If you prefer specialised one on one attention from our instructors, then our Private Vocals and Dance classes are most suitable for you.",
           "Learn from our amazing team of instructors. We will charge your progress, talk about your objectives and work something out so that you can see yourself improve day in day out.",

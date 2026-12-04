@@ -2,7 +2,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { hero } from "@/content/home";
-import { singing, idol } from "@/content/typepages";
 import { heroLoops, byId } from "@/content/videos";
 import { googleProfile } from "@/content/reviews";
 import { BOOK_TRIAL_URL } from "@/content/site";
@@ -14,11 +13,11 @@ import { toSentence } from "@/lib/utils";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const HOLD = 6500; // ms per headline
 
-// Each headline has its own video. The headline, the video and the review card change together.
+// The videos behind the headline take turns: dance, singing, then performance.
 const slides = [
-  { line: hero.h1, video: heroLoops.home },     // dance: the outdoor crew video
-  { line: singing.h1, video: "mts-2026-09-solo" }, // singing: calm solo, no strobing lights
-  { line: idol.h1, video: heroLoops.idol },      // performance: MADDartistes on stage
+  { video: heroLoops.home },        // dance: the outdoor crew video
+  { video: "mts-2026-09-solo" },    // singing: calm solo, no strobing lights
+  { video: heroLoops.idol },        // performance: MADDartistes on stage
 ];
 
 // Starts the text once the intro panels have opened (first visit), or straight away on later visits.
@@ -63,13 +62,8 @@ export default function Hero() {
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
               <motion.div initial={{ opacity: 0, y: 18 }} animate={go ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }} transition={{ duration: 0.8, ease: EASE }}>
                 <div className="text-[12.5px] sm:text-sm font-semibold tracking-[0.14em] text-white">{hero.eyebrow}</div>
-                <h1 className="display display-hero mt-4 max-w-[17ch]">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span key={i} className="block" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.55, ease: EASE }}>
-                      {toSentence(cur.line)}
-                    </motion.span>
-                  </AnimatePresence>
-                </h1>
+                {/* the headline stays put; only the video behind it changes */}
+                <h1 className="display display-hero mt-4 max-w-[17ch]">{toSentence(hero.h1)}</h1>
                 <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/75">{hero.copy}</p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Button href={BOOK_TRIAL_URL}>{hero.primary.label}</Button>

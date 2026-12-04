@@ -1,52 +1,71 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, Phone } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Social";
-import { nav, BOOK_TRIAL_URL, contact, type NavItem } from "@/content/site";
+import { nav, BOOK_TRIAL_URL, contact } from "@/content/site";
 import { cn, toSentence } from "@/lib/utils";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
+  const [menu, setMenu] = useState<string | null>(null); // which desktop menu is open, by its label
+  const [at, setAt] = useState(0); // left edge of the link being pointed at, so a small menu opens under it
+  const head = useRef<HTMLElement>(null);
   const path = usePathname();
   useEffect(() => { const f = () => setSolid(window.scrollY > 24); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
-  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => { setOpen(false); setMenu(null); }, [path]);
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
 
+  const item = nav.find((n) => n.label === menu && n.children);
+  const filled = solid || open || !!item;
+
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", solid || open ? "bg-ink/90 backdrop-blur-md border-b border-line" : "bg-gradient-to-b from-black/70 to-transparent")}>
-      <div className="hidden lg:flex container-x h-9 items-center justify-between text-[11px] tracking-widest text-white/60">
-        <a href={`mailto:${contact.email}`} className="hover:text-white">{contact.email}</a>
-        <div className="flex items-center gap-5">
-          <a href={`https://wa.me/${contact.whatsappIntl}`} className="flex items-center gap-1.5 hover:text-white"><WhatsAppIcon size={13} /> {contact.whatsapp}</a>
-          <a href={`tel:${contact.phoneIntl}`} className="flex items-center gap-1.5 hover:text-white"><Phone size={12} /> {contact.phone}</a>
+    <>
+    {/* the page dims a little behind an open menu */}
+    <div aria-hidden className={cn("pointer-events-none fixed inset-0 z-40 hidden bg-black/55 transition-opacity duration-300 lg:block", item ? "opacity-100" : "opacity-0")} />
+    {/* At the top of a page the menu is see-through with the contact line above it. Once the page is scrolled
+        the contact line folds away and the menu becomes one slim bar of dark glass, so it takes less room.
+        Pointing at a link with pages under it opens a panel that hangs off the bar and shows only that link's pages.
+        Each panel is only as big as its list and opens under its own link, nudged left if it would run off the screen. */}
+    <header ref={head} onMouseLeave={() => setMenu(null)} onKeyDown={(e) => { if (e.key === "Escape") setMenu(null); }}
+      onBlur={(e) => { if (!head.current?.contains(e.relatedTarget as Node)) setMenu(null); }}
+      className={cn("fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500 animate-[navIn_.7s_cubic-bezier(.22,1,.36,1)_both]", item ? "border-white/[0.07] bg-ink duration-200" : filled ? "border-white/[0.07] bg-ink/80 backdrop-blur-xl" : "border-transparent bg-gradient-to-b from-black/70 to-transparent")}>
+      <div className={cn("hidden lg:grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)]", solid ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100")} inert={solid}>
+        <div className="min-h-0 overflow-hidden">
+          <div className="container-x flex h-9 items-center justify-between text-[11px] tracking-widest text-white/60">
+            <a href={`mailto:${contact.email}`} className="hover:text-white">{contact.email}</a>
+            <div className="flex items-center gap-5">
+              <a href={`https://wa.me/${contact.whatsappIntl}`} className="flex items-center gap-1.5 hover:text-white"><WhatsAppIcon size={13} /> {contact.whatsapp}</a>
+              <a href={`tel:${contact.phoneIntl}`} className="flex items-center gap-1.5 hover:text-white"><Phone size={12} /> {contact.phone}</a>
+            </div>
+          </div>
         </div>
       </div>
-      <div className="container-x flex h-16 lg:h-[72px] items-center justify-between gap-4">
+      <div className={cn("container-x flex h-16 items-center justify-between gap-4 transition-[height] duration-500 ease-[cubic-bezier(.22,1,.36,1)]", solid ? "lg:h-[60px]" : "lg:h-[72px]")}>
         <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="MADDspace home">
-          <Image src="/images/brand/maddspace-logo.png" alt="MADDspace — Music, Art, Drama, Dance Space" width={738} height={738} className="h-10 lg:h-12 w-auto" priority />
+          <Image src="/images/brand/maddspace-logo.png" alt="MADDspace — Music, Art, Drama, Dance Space" width={738} height={738} className={cn("h-10 w-auto transition-[height] duration-500 ease-[cubic-bezier(.22,1,.36,1)]", solid ? "lg:h-10" : "lg:h-12")} priority />
         </Link>
         <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
-          {nav.map((item) => (
-            <div key={item.label} className="relative group">
-              <Link href={item.href} className={cn("flex items-center gap-1 px-2 xl:px-3 py-2 text-[13.5px] font-medium tracking-[0.005em] whitespace-nowrap text-white/85 hover:text-cyan transition-colors", path === item.href && "text-cyan")}>
-                {toSentence(item.label)}{item.children && <ChevronDown size={13} className="opacity-70" />}
-              </Link>
-              {item.children && <Dropdown item={item} />}
-            </div>
+          {nav.map((n) => (
+            <Link key={n.label} href={n.href} onMouseEnter={(e) => { setAt(e.currentTarget.getBoundingClientRect().left); setMenu(n.children ? n.label : null); }} onFocus={(e) => { setAt(e.currentTarget.getBoundingClientRect().left); setMenu(n.children ? n.label : null); }} onClick={() => setMenu(null)}
+              aria-expanded={n.children ? menu === n.label : undefined}
+              className={cn("flex items-center gap-1 px-2 xl:px-3 py-2 text-[13.5px] font-medium tracking-[0.005em] whitespace-nowrap hover:text-cyan transition-colors", path === n.href || menu === n.label ? "text-cyan" : "text-white/85")}>
+              {toSentence(n.label)}{n.children && <ChevronDown size={13} className={cn("opacity-70 transition-transform duration-300", menu === n.label && "rotate-180")} />}
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={BOOK_TRIAL_URL} target="_blank" rel="noopener" className="btn btn-outline !py-2.5 !px-4 text-[11px] whitespace-nowrap"><span className="btn-label" data-text="Book a trial"><span>Book a trial</span></span></a>
+          <Link href={BOOK_TRIAL_URL} className={cn("btn !py-2.5 !px-4 text-[11px] whitespace-nowrap", solid ? "btn-primary" : "btn-outline")}><span className="btn-label" data-text="Book a trial"><span>Book a trial</span></span></Link>
           <button className="lg:hidden p-2 text-white" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>
       {open && (
-        <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 bg-ink overflow-y-auto border-t border-line">
+        <div className="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-4rem)] bg-ink overflow-y-auto border-t border-line">
           <div className="container-x py-4">
             {nav.map((item) => (
               <div key={item.label} className="border-b border-line">
@@ -71,73 +90,63 @@ export default function Nav() {
               </div>
             ))}
             <div className="mt-6 flex flex-col gap-3">
-              <a href={BOOK_TRIAL_URL} target="_blank" rel="noopener" className="btn btn-primary"><span className="btn-label" data-text="Book a trial class"><span>Book a trial class</span></span></a>
+              <Link href={BOOK_TRIAL_URL} onClick={() => setOpen(false)} className="btn btn-primary"><span className="btn-label" data-text="Book a trial class"><span>Book a trial class</span></span></Link>
               <a href={`https://wa.me/${contact.whatsappIntl}`} className="btn btn-outline"><WhatsAppIcon size={16} /> WHATSAPP {contact.whatsapp}</a>
             </div>
           </div>
         </div>
       )}
+      <AnimatePresence>
+        {item && (
+          <motion.div key="mega" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-x-4 top-full hidden lg:flex">
+            {/* the spacer puts the box under its link and gives way when the box needs the room */}
+            <div aria-hidden className="min-w-0 transition-[flex-basis] duration-300 ease-[cubic-bezier(.22,1,.36,1)]" style={{ flex: `0 1 ${Math.max(0, Math.round(at) - 42)}px` }} />
+            <div className="pointer-events-auto max-h-[calc(100svh-110px)] shrink-0 overflow-y-auto border border-t-0 border-white/[0.07] bg-ink p-2 pt-0 shadow-[0_40px_80px_rgba(0,0,0,.55)]">
+              <Mega active={item.label} close={() => setMenu(null)} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
+    </>
   );
 }
 
-// Photo shown on the right of the Programmes menu for each link.
-const menuPhoto: Record<string, string> = {
-  "/preschool-classes": "/images/classes/age-3-5/age-3-5-05.jpg",
-  "/junior-kids": "/images/classes/age-6-9/age-6-9-06.jpg",
-  "/preteens-teens-classes": "/images/classes/age-10-18/age-10-18-07.jpg",
-  "/youth-adults": "/images/classes/age-18-35/age-18-35-02.jpg",
-  "/dsaacademy": "/images/video-posters/mts-2026-34-mixxie.jpg",
-  "/idol-training-singapore": "/images/classes/age-10-18/age-10-18-02.jpg",
-  "/singing-classes-singapore": "/images/classes/age-10-18/age-10-18-01.jpg",
-  "/hiphop": "/images/video-posters/mj-2025-maddnificent.jpg",
-  "/kpop": "/images/video-posters/mj-2025-kstars.jpg",
-  "/private-classes": "/images/classes/age-3-5/age-3-5-01.jpg",
-  "/dance-class-for-toddlers": "/images/classes/age-3-5/age-3-5-08.jpg",
-  "/dance-classes-for-kids": "/images/classes/age-6-9/age-6-9-03.jpg",
-};
+const HEAD = "text-[11px] font-medium uppercase tracking-[0.16em] text-white/45";
+const kidsOf = (label: string) => nav.find((n) => n.label === label)?.children ?? [];
 
-// Desktop dropdown. A grouped menu (Programmes) opens wide, with the links in columns and a photo of the
-// hovered link on the right. Plain menus stay a short list.
-function Dropdown({ item }: { item: NavItem }) {
-  const kids = item.children!;
+// What hangs under a link on the bar: the names of its pages in large type, and nothing else. Programmes has
+// two lists (by age, by type) side by side; the others have one.
+function Mega({ active, close }: { active: string; close: () => void }) {
+  const kids = kidsOf(active);
   const groups = groupify(kids);
-  const wide = groups.some(([g]) => g);
-  const [hov, setHov] = useState<string>(kids[0].href);
-  const photo = menuPhoto[hov] ?? menuPhoto[kids[0].href];
-  const current = kids.find((c) => c.href === hov) ?? kids[0];
-  if (!wide) {
-    return (
-      <div className="absolute left-0 top-full pt-3 opacity-0 translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200">
-        <div className="min-w-[240px] border border-white/10 bg-[#0b0d10] p-2 shadow-2xl shadow-black/80">
-          {kids.map((c) => <Link key={c.href + c.label} href={c.href} className="block px-3 py-2.5 text-[14px] text-white/80 hover:bg-white/5 hover:text-white">{toSentence(c.label)}</Link>)}
-        </div>
+  const two = groups.length > 1;
+  const list = (head: string, items: typeof kids, opts: { more?: ReactNode; cols?: boolean; tile?: boolean } = {}) => (
+    <div className={cn("p-6 xl:px-7", opts.tile && "bg-ink-3")}>
+      <div className="flex items-baseline justify-between gap-6">
+        <div className={HEAD}>{toSentence(head)}</div>
+        {opts.more}
       </div>
-    );
-  }
-  return (
-    <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200">
-      <div className="grid w-[900px] grid-cols-[1fr_1fr_300px] gap-10 border border-white/10 bg-[#0b0d10] p-8 shadow-2xl shadow-black/80">
-        {groups.map(([g, items]) => (
-          <div key={g}>
-            <div className="mb-3 text-[11px] uppercase tracking-[0.12em] text-white/45">{toSentence(g)}</div>
-            <ul>
-              {items.map((c) => (
-                <li key={c.href + c.label} className="border-b border-white/10 last:border-0">
-                  <Link href={c.href} onMouseEnter={() => setHov(c.href)} onFocus={() => setHov(c.href)} className={cn("block py-3 text-[17px] font-medium transition-colors", hov === c.href ? "text-white" : "text-white/70 hover:text-white")}>{toSentence(c.label)}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <ul className={cn("mt-3", opts.cols && "grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-10")}>
+        {items.map((c, i) => (
+          <li key={c.href + c.label} className={cn("border-b border-white/10", opts.cols ? i % 4 === 3 && "border-b-0" : "last:border-b-0")}>
+            <Link href={c.href} onClick={close}
+              className="group/l flex items-center gap-6 whitespace-nowrap py-[13px] font-display text-[20px] font-medium leading-none tracking-[-0.03em] text-white/70 transition-colors hover:text-white focus-visible:text-white">
+              {toSentence(c.label)}
+              <ArrowRight size={15} className="ml-auto shrink-0 -translate-x-2 opacity-0 transition duration-300 group-hover/l:translate-x-0 group-hover/l:opacity-100 group-focus-visible/l:translate-x-0 group-focus-visible/l:opacity-100" />
+            </Link>
+          </li>
         ))}
-        <Link href={current.href} className="relative block overflow-hidden bg-ink-2" aria-label={toSentence(current.label)}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={photo} src={photo} alt="" className="absolute inset-0 h-full w-full object-cover animate-[previewIn_.5s_ease-out]" />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-4 pt-10">
-            <div className="text-[15px] font-medium">{toSentence(current.label)}</div>
-          </div>
-        </Link>
-      </div>
+      </ul>
+    </div>
+  );
+  return (
+    <div key={active} className={cn("grid gap-2 animate-[fadeIn_.25s_ease-out]", two && "grid-cols-[auto_auto]")}>
+      {two ? (<>
+        {list(groups[0][0], groups[0][1], { tile: true, more: <Link href="/classes" onClick={close} className="whitespace-nowrap text-[12px] font-medium text-white/60 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white/70">All programmes</Link> })}
+        {list(groups[1][0], groups[1][1], { cols: true, tile: true })}
+      </>) : list(active, kids, { tile: true })}
     </div>
   );
 }

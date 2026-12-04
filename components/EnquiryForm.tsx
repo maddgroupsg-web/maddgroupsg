@@ -64,7 +64,7 @@ export default function EnquiryForm({ title = "Sign Up", copy = "Fill up the for
           <button type="submit" className="btn btn-primary"><WhatsAppIcon size={16} /><span className="btn-label" data-text="Send via WhatsApp"><span>Send via WhatsApp</span></span></button>
           <a className="btn btn-outline" href={`mailto:${contact.email}?subject=${encodeURIComponent("Trial enquiry — " + (f.child || "MADDspace"))}&body=${encodeURIComponent(body)}`}><Mail size={15} /><span className="btn-label" data-text="Send by email"><span>Send by email</span></span></a>
         </>)}
-        <a className="ml-auto text-[13px] text-white/60 underline decoration-white/30 underline-offset-4 hover:text-white" href={BOOK_TRIAL_URL} target="_blank" rel="noopener">Or book a trial slot directly</a>
+        <a className="ml-auto text-[13px] text-white/60 underline decoration-white/30 underline-offset-4 hover:text-white" href={BOOK_TRIAL_URL}>Or book a trial slot directly</a>
       </div>
     </form>
   );

@@ -13,10 +13,12 @@ const EVERY = 4000; // ms between automatic moves
 
 // Instructors as a centred carousel of tall portrait cards. The middle card is in full colour; the cards either
 // side are greyed and dimmed. It glides on by itself, pauses on hover, and the arrows sit underneath.
-export default function InstructorCarousel({ initial = "vocal" }: { initial?: "vocal" | "dance" }) {
+// On an ad landing page, pass bookHref (the form on that page): the card then offers that one button only.
+// Pass only to lock it to one discipline (no Vocal/Dance toggle), e.g. the singing landing page shows vocal only.
+export default function InstructorCarousel({ initial = "vocal", bookHref, only = false }: { initial?: "vocal" | "dance"; bookHref?: string; only?: boolean }) {
   const params = useSearchParams();
   const d = params.get("d");
-  const wanted = d === "dance" || d === "vocal" ? d : initial;
+  const wanted = !only && (d === "dance" || d === "vocal") ? d : initial;
   // the URL (?d=vocal|dance) picks the discipline; the toggle can override it until the URL changes again
   const [pick, setPick] = useState<{ when: string; val: (typeof filters)[number]["key"] } | null>(null);
   const filter = pick && pick.when === wanted ? pick.val : wanted;
@@ -39,7 +41,7 @@ export default function InstructorCarousel({ initial = "vocal" }: { initial?: "v
 
   return (
     <div>
-      <div className="flex justify-center">
+      {!only && <div className="flex justify-center">
         <div role="tablist" aria-label="Filter instructors" className="flex border border-white/15 p-1">
           {filters.map((f) => (
             <button key={f.key} role="tab" aria-selected={filter === f.key} onClick={() => setPick({ when: wanted, val: f.key })}
@@ -48,11 +50,11 @@ export default function InstructorCarousel({ initial = "vocal" }: { initial?: "v
             </button>
           ))}
         </div>
-      </div>
+      </div>}
 
-      <div ref={ref} className="mt-12 overflow-hidden cursor-grab active:cursor-grabbing" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+      <div ref={ref} className={cn(!only && "mt-12", "overflow-hidden cursor-grab active:cursor-grabbing")} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
         <div className="flex touch-pan-y">
-          {list.map((p, i) => <Card key={p.slug} p={p} active={i === sel} onPick={() => api?.scrollTo(i)} paused={paused} onPause={() => setPaused((v) => !v)} />)}
+          {list.map((p, i) => <Card key={p.slug} p={p} active={i === sel} onPick={() => api?.scrollTo(i)} paused={paused} onPause={() => setPaused((v) => !v)} bookHref={bookHref} />)}
         </div>
       </div>
 
@@ -64,7 +66,7 @@ export default function InstructorCarousel({ initial = "vocal" }: { initial?: "v
   );
 }
 
-function Card({ p, active, onPick, paused, onPause }: { p: Instructor; active: boolean; onPick: () => void; paused: boolean; onPause: () => void }) {
+function Card({ p, active, onPick, paused, onPause, bookHref }: { p: Instructor; active: boolean; onPick: () => void; paused: boolean; onPause: () => void; bookHref?: string }) {
   const mp4 = p.video && !/youtu/.test(p.video) ? p.video : null;
   const [open, setOpen] = useState(false);
   const shown = active && open; // the details panel only ever shows on the middle card
@@ -96,8 +98,8 @@ function Card({ p, active, onPick, paused, onPause }: { p: Instructor; active: b
           <div className="mt-1.5 font-display text-2xl font-semibold leading-tight tracking-[-0.02em]">{p.name}</div>
           {p.specialities && <div className="mt-3 flex flex-wrap gap-1.5">{p.specialities.map((sp) => <span key={sp} className="border border-white/25 px-2 py-0.5 text-[11px] text-white/80">{sp}</span>)}</div>}
           <div className="mt-5 grid gap-2">
-            <a href={BOOK_TRIAL_URL} target="_blank" rel="noopener" tabIndex={shown ? 0 : -1} className="btn btn-primary w-full !py-2.5"><Ticket size={14} /><span className="btn-label" data-text="Book a trial"><span>Book a trial</span></span></a>
-            <div className="grid grid-cols-2 gap-2">
+            <a href={bookHref ?? BOOK_TRIAL_URL} tabIndex={shown ? 0 : -1} className="btn btn-primary w-full !py-2.5"><Ticket size={14} /><span className="btn-label" data-text="Book a trial"><span>Book a trial</span></span></a>
+            <div className={bookHref ? "hidden" : "grid grid-cols-2 gap-2"}>
               <a href="/allclasses-schedule" tabIndex={shown ? 0 : -1} className="btn btn-outline w-full !py-2.5 !px-2"><CalendarDays size={14} /><span className="btn-label" data-text="See classes"><span>See classes</span></span></a>
               <a href="/contact" tabIndex={shown ? 0 : -1} className="btn btn-outline w-full !py-2.5 !px-2"><User size={14} /><span className="btn-label" data-text="Enquire"><span>Enquire</span></span></a>
             </div>
